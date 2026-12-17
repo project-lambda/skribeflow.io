@@ -79,3 +79,14 @@ button{padding:8px 10px;font-size:14px}
 .compare div{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bars span{animation:none}}
+.guides{padding:54px 0;border-bottom:1px solid var(--line)}
+.guides a,.guide a{color:var(--berry);font-weight:600}
+.guides a{display:block;padding:10px 0;font-size:19px}
+.guides a:hover,.guide a:hover{text-decoration:underline}
+.guide{max-width:760px;margin:auto;padding:54px 0 20px}
+.guide h1,html[lang=bn] .guide h1{font-size:clamp(34px,5vw,60px);line-height:1.23}
+.guide h2{font:600 24px/1.4 -apple-system,Arial,Bangla,sans-serif;letter-spacing:normal}
+.guide p{font-size:18px;line-height:1.8}
+.guide li{margin:34px 0;padding-left:8px}
+.guide li::marker{color:var(--berry);font-weight:700}
+.guide ol{padding-left:24px}
