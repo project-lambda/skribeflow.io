@@ -92,3 +92,5 @@ button{padding:8px 10px;font-size:14px}
 .guide ol{padding-left:24px}
 html[lang=en] .hero h1{font-size:clamp(44px,6.5vw,88px);line-height:1.08}
 @media(max-width:580px){footer{flex-wrap:wrap;gap:16px}footer a:last-child{font-size:14px}}
+
+.hero .motto{font-size:clamp(20px,1.7vw,24px);font-weight:600;line-height:1.4;color:var(--ink);margin-bottom:12px}
