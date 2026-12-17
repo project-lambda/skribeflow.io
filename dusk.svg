@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 540" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bea3dd"/><stop offset=".47" stop-color="#ffb4ae"/><stop offset=".78" stop-color="#ffcf9b"/></linearGradient>
+<filter id="noise"><feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h620v540H0z"/><circle cx="465" cy="136" r="90" fill="#ffedbc"/>
+<path d="M0 280Q90 181 210 291T485 274T650 213V540H0" fill="#c77691"/>
+<path d="M0 258Q104 282 192 365T472 344T640 307V540H0" fill="#985586"/>
+<path d="M0 396Q140 309 288 412T630 345V540H0" fill="#633e71"/>
+<path d="M0 421Q100 465 285 453T620 390V540H0" fill="#41274f"/>
+<path d="M0 445Q132 423 263 490T640 453V540H0" fill="#2e1b38"/>
+<g fill="none" stroke="#42243e" stroke-width="3" stroke-linecap="round"><path d="M83 108q12-3 19 6 3-12 17-14M134 77q8 0 12 6 6-9 15-9M170 113q7 0 11 5 4-7 10-7"/></g>
+<path filter="url(#noise)" opacity=".18" d="M0 0h620v540H0z"/>
+</svg>
