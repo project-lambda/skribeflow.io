@@ -24,9 +24,17 @@
       <div class="plan-price"><strong>$5.99</strong> <span>/ month</span></div>
       <p class="annual">Billed annually <strong>$49.99</strong> / year <span class="plan-savings">Save 30%</span></p>
       <ul><li>Unlimited dictation and personal dictionary entries</li><li>Advanced AI correction and custom writing styles</li><li>Unlimited meeting recordings and summaries</li><li>Full dictation history</li></ul>
-      <div class="plan-checkout">
-  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b61ta4pt9prjct6d051z9" disabled>Monthly · $5.99 USD</button>
-  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b67hfxxckv9rnkmemk623" disabled>Yearly · $49.99 USD</button>
+      <form id="checkout-login" hidden>
+  <label for="checkout-email">Account email</label>
+  <input id="checkout-email" name="email" type="email" autocomplete="email" required maxlength="254">
+  <label for="checkout-code" id="checkout-code-label" hidden>Six-digit code</label>
+  <input id="checkout-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" hidden>
+  <button class="plan-link" id="checkout-login-submit" type="submit">Email me a code</button>
+  <button type="button" id="checkout-change-email" hidden>Change email or request another code</button>
+</form>
+<div class="plan-checkout">
+  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b61ta4pt9prjct6d051z9" data-plan="monthly" disabled>Monthly · $5.99 USD</button>
+  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b67hfxxckv9rnkmemk623" data-plan="yearly" disabled>Yearly · $49.99 USD</button>
 </div>
 <p role="status" id="checkout-status">Loading card checkout…</p>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
@@ -35,6 +43,113 @@
     const status = document.getElementById('checkout-status');
     const buttons = document.querySelectorAll('#pricing [data-paddle-price]');
     const unavailable = "Checkout is unavailable. Try again or contact us.";
+    const sandbox = true;
+    const form = document.getElementById('checkout-login');
+    const email = document.getElementById('checkout-email');
+    const code = document.getElementById('checkout-code');
+    const codeLabel = document.getElementById('checkout-code-label');
+    const submit = document.getElementById('checkout-login-submit');
+    const changeEmail = document.getElementById('checkout-change-email');
+    let token;
+    let choice;
+    let openedPlan;
+    let checkpointEmail;
+    let busy = false;
+
+    function resetLogin() {
+      token = undefined;
+      checkpointEmail = undefined;
+      email.readOnly = false;
+      codeLabel.hidden = code.hidden = changeEmail.hidden = true;
+      code.required = false;
+      code.value = '';
+      submit.textContent = "Email me a code";
+    }
+    changeEmail.addEventListener('click', () => {
+      resetLogin();
+      status.textContent = '';
+      email.focus();
+    });
+
+    async function request(path, payload, signed = false) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (signed) headers.Authorization = 'Bearer ' + token;
+      const response = await fetch('https://skribeflow-api.vercel.app/api/' + path, {
+        method: 'POST', headers, body: JSON.stringify(payload),
+      });
+      const result = response.status === 204 ? {} : await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (signed && response.status === 401) {
+          resetLogin();
+          form.hidden = false;
+          email.focus();
+        }
+        throw new Error(result.error || unavailable);
+      }
+      return result;
+    }
+    async function openCheckout() {
+      const result = await request('checkout', { plan: choice }, true);
+      if (result.environment !== (sandbox ? 'sandbox' : 'live') || !/^txn_[a-z0-9]+$/.test(result.transaction_id)) {
+        throw new Error(unavailable);
+      }
+      form.hidden = true;
+      status.textContent = '';
+      openedPlan = choice;
+      Paddle.Checkout.open({ transactionId: result.transaction_id });
+    }
+    async function run(task) {
+      if (busy) return;
+      busy = true;
+      submit.disabled = changeEmail.disabled = true;
+      for (const button of buttons) button.disabled = true;
+      try {
+        await task();
+      } catch (error) {
+        status.textContent = error.message || unavailable;
+      } finally {
+        busy = false;
+        submit.disabled = changeEmail.disabled = false;
+        for (const button of buttons) button.disabled = false;
+      }
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      run(async () => {
+        if (!checkpointEmail) {
+          const address = email.value.trim();
+          await request('account?action=request-code', { email: address });
+          checkpointEmail = address;
+          email.readOnly = true;
+          codeLabel.hidden = code.hidden = changeEmail.hidden = false;
+          code.required = true;
+          submit.textContent = "Verify and continue";
+          status.textContent = "Check your inbox for the sign-in code.";
+          code.focus();
+        } else {
+          const result = await request('account?action=verify-code', { email: checkpointEmail, token: code.value });
+          token = result.access_token;
+          code.value = '';
+          await openCheckout();
+        }
+      });
+    });
+
+    async function confirmPro(plan) {
+      for (let attempt = 0; attempt < 10; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 3000));
+        try {
+          const account = await request('account?action=status', {}, true);
+          if (sandbox ? account.sandbox_plans?.includes(plan) : account.pro) {
+            status.textContent = "Pro is active on this account.";
+            return;
+          }
+        } catch {
+          // Payment succeeded. Leave the pending message if the status API is unavailable.
+        }
+      }
+    }
     try {
       if (true) Paddle.Environment.set('sandbox');
       Paddle.Initialize({
@@ -42,17 +157,23 @@
         checkout: { settings: { displayMode: 'overlay', allowedPaymentMethods: ['card'] } },
         eventCallback(event) {
           if (event.name === 'checkout.error') status.textContent = unavailable;
-          if (event.name === 'checkout.completed') status.textContent = "Payment completed. Check your email for your receipt.";
+          if (event.name === 'checkout.completed') {
+            status.textContent = "Payment received. Checking Pro activation\u2026";
+            if (token && openedPlan) void confirmPro(openedPlan);
+          }
         },
       });
       for (const button of buttons) {
         button.disabled = false;
         button.addEventListener('click', () => {
           status.textContent = '';
-          try {
-            Paddle.Checkout.open({ items: [{ priceId: button.dataset.paddlePrice, quantity: 1 }] });
-          } catch {
-            status.textContent = unavailable;
+          choice = button.dataset.plan;
+          if (token) {
+            run(openCheckout);
+          } else {
+            form.hidden = false;
+            status.textContent = "Use the same email as in the app.";
+            (checkpointEmail ? code : email).focus();
           }
         });
       }
