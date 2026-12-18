@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account | SkribeFlow</title><meta name="description" content="Sign in to see your SkribeFlow plan, Pro demo days and weekly dictation.">
+<link rel="canonical" href="https://skribeflow.io/account/">
+<link rel="alternate" hreflang="bn" href="https://lipikar.io/account/">
+<link rel="alternate" hreflang="en" href="https://skribeflow.io/account/">
+<link rel="alternate" hreflang="x-default" href="https://skribeflow.io/account/">
+<meta property="og:title" content="Account | SkribeFlow"><meta property="og:description" content="Sign in to see your SkribeFlow plan, Pro demo days and weekly dictation.">
+<meta property="og:url" content="https://skribeflow.io/account/">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../app-icon.png">
+<link rel="stylesheet" href="../site.css">
+<link rel="icon" href="../app-icon.png" sizes="128x128" type="image/png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SkribeFlow">
+<meta property="og:locale" content="en_US"><meta property="og:image" content="https://skribeflow.io/app-icon.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://skribeflow.io/#site", "url": "https://skribeflow.io/", "name": "SkribeFlow", "inLanguage": "en"}, {"@type": "WebPage", "url": "https://skribeflow.io/account/", "name": "Account | SkribeFlow", "description": "Sign in to see your SkribeFlow plan, Pro demo days and weekly dictation.", "inLanguage": "en", "isPartOf": {"@id": "https://skribeflow.io/#site"}}]}</script>
+<script>window.track=function(){}</script>
+<meta name="robots" content="noindex"></head>
+<body id="top">
+<header><a class="brand" href="../#top"><img src="../app-icon.png" alt="" width="48" height="48">SkribeFlow</a>
+<nav><a class="pricing-nav" href="../#pricing">Pricing</a><a href="../#features">Features</a><a href="../#faq">FAQ</a><a href="../account/">Account</a>
+<a class="switch" href="https://lipikar.io/account/" lang="bn" hreflang="bn"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>বাংলা</a></nav></header>
+<main><section class="account" aria-labelledby="account-title">
+  <div class="checkout-dialog account-signin" id="account-signin">
+    <form class="checkout-dialog-panel" id="checkout-login" novalidate>
+      <p class="account-app" id="account-app" hidden>You are signing in to the SkribeFlow app. You return to the app after this step.</p>
+      <h1 id="account-title">Sign in to your account</h1>
+      <div id="checkout-email-step">
+        <label for="checkout-email">Email address</label>
+        <input id="checkout-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" aria-describedby="checkout-email-help">
+        <p class="checkout-help" id="checkout-email-help">Use the email for your SkribeFlow account. No password needed. A new account starts with a 14-day Pro demo.</p>
+      </div>
+      <div id="checkout-code-step" hidden>
+        <p class="checkout-sent">We sent a 6-digit code to <b id="checkout-recipient" dir="auto"></b>. <button class="checkout-text" type="button" id="checkout-change-email">Change email</button></p>
+        <label for="checkout-code">6-digit code</label>
+        <div class="checkout-code" id="checkout-code-box">
+          <input id="checkout-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="checkout-code-help">
+          <div class="checkout-code-cells" id="checkout-code-cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <p class="checkout-help" id="checkout-code-help">It can take a minute to arrive. Check your spam folder too. The code works for 10 minutes.</p>
+      </div>
+      <p class="checkout-feedback" id="checkout-feedback" role="alert"></p>
+      <button class="checkout-primary" id="checkout-login-submit" type="submit"><span class="checkout-spinner" aria-hidden="true"></span><span id="checkout-submit-label">Email me a code</span></button>
+      <button class="checkout-text checkout-resend" type="button" id="checkout-resend" hidden>Resend code</button>
+    </form>
+  </div>
+  <div class="account-dashboard" id="account-dashboard" hidden>
+    <h1>Your account</h1>
+    <p class="account-who">Signed in as <b id="account-email" dir="auto"></b>. <button class="checkout-text" type="button" id="account-sign-out">Sign out</button></p>
+    <div class="account-panel account-handoff" id="account-handoff" hidden>
+      <h2 id="account-handoff-title">Connecting the app…</h2>
+      <p id="account-handoff-help">One moment while your sign-in is prepared.</p>
+      <a class="checkout-primary" id="account-open-app" href="#" hidden>Open the app</a>
+    </div>
+    <div class="account-panel" id="account-plan" aria-live="polite">
+      <p class="account-loading" id="account-loading"><span class="checkout-spinner" aria-hidden="true"></span>Loading your plan…</p>
+      <div id="account-plan-body" hidden>
+        <p class="account-label">Plan</p>
+        <p class="account-plan-name"><strong id="account-plan-name"></strong><span class="account-badge" id="account-plan-badge" hidden></span></p>
+        <p id="account-plan-detail"></p>
+        <div class="account-meter" id="account-meter" hidden><span></span></div>
+        <p class="account-note" id="account-plan-note" hidden></p>
+        <a class="plan-link" id="account-upgrade" href="../#pricing" hidden>See Pro plans</a>
+      </div>
+    </div>
+    <div class="account-panel" id="account-usage" hidden>
+      <p class="account-label">This week</p>
+      <p class="account-plan-name"><strong id="account-words"></strong></p>
+      <p id="account-usage-detail"></p>
+      <div class="account-meter" id="account-usage-meter" hidden><span></span></div>
+    </div>
+    <p class="account-note">Only word counts are synced to your account. Your audio and text stay on your devices.</p>
+  </div>
+</section>
+<script>
+  (() => {
+    const copy = {"bengaliDigits": false, "titles": {"email": "Sign in to your account", "code": "Enter the code"}, "submit": {"email": "Email me a code", "code": "Sign in"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Checkout is unavailable. Try again or contact us.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}.", "locale": "en-GB", "plans": {"pro": "Pro", "trial": "Pro demo", "free": "Free"}, "billing": {"monthly": "Monthly", "yearly": "Yearly"}, "proUntil": "Your current period runs until {date}.", "daysLeft": "{n} days left", "dayLeft": "{n} day left", "trialUntil": "All Pro features until {date}. After that your account continues on the Free plan.", "trialEnded": "Your 14-day Pro demo ended on {date}.", "freeDetail": "2,000 dictation words per week on Mac and iPhone.", "sandboxPro": "Sandbox Pro is active on this account for testing.", "words": "{n} words dictated", "wordsOfLimit": "of {limit} words on the Free plan. The count restarts every Monday.", "wordsUnlimited": "Your plan has no weekly limit.", "handoffReady": "Return to the app", "handoffReadyHelp": "Your browser may ask to open SkribeFlow. Allow it to finish signing in. The link works for 2 minutes.", "handoffFailed": "Could not connect the app", "handoffFailedHelp": "Go back to the app and choose Sign in again."};
+    const api = 'https://skribeflow-api.vercel.app/api/';
+    const storeKey = 'checkout-session';
+    const handoffKey = 'app-signin';
+    const resendWait = 60;
+    const track = window.track || (() => {});
+    const el = id => document.getElementById(id);
+    const signin = el('account-signin');
+    const dashboard = el('account-dashboard');
+    const form = el('checkout-login');
+    const title = el('account-title');
+    const panels = { email: el('checkout-email-step'), code: el('checkout-code-step') };
+    const email = el('checkout-email');
+    const code = el('checkout-code');
+    const codeBox = el('checkout-code-box');
+    const cells = el('checkout-code-cells').children;
+    const recipient = el('checkout-recipient');
+    const submit = el('checkout-login-submit');
+    const submitLabel = el('checkout-submit-label');
+    const changeEmail = el('checkout-change-email');
+    const resend = el('checkout-resend');
+    const feedback = el('checkout-feedback');
+    const handoffPanel = el('account-handoff');
+    const openApp = el('account-open-app');
+    let session;
+    let handoff;
+    let step;
+    let pendingEmail;
+    let sentTo;
+    let waitLeft = 0;
+    let waitTimer;
+    let busy = false;
+
+    const number = value => Number(value).toLocaleString(copy.locale);
+    const day = value => new Date(value).toLocaleDateString(copy.locale, { day: 'numeric', month: 'long', year: 'numeric' });
+    const fill = (text, values) => text.replace(/\{(\w+)\}/g, (match, key) => values[key]);
+
+    function load(key) {
+      try {
+        return JSON.parse(sessionStorage.getItem(key));
+      } catch {
+        return null;
+      }
+    }
+    function save(key, value) {
+      try {
+        if (value) sessionStorage.setItem(key, JSON.stringify(value));
+        else sessionStorage.removeItem(key);
+      } catch {
+        // Private browsing can block storage. The state then lasts until the page reloads.
+      }
+    }
+    function remember(value) {
+      session = value;
+      save(storeKey, value);
+    }
+
+    // The app passes its request in the fragment, which is never sent to a server. Keep it in
+    // tab storage so it survives a reload while the visitor fetches the code from their mail.
+    const asked = new URLSearchParams(location.hash.slice(1));
+    if (/^[A-Za-z0-9_-]{43}$/.test(asked.get('challenge') || '') && /^[A-Za-z0-9_-]{16,64}$/.test(asked.get('state') || '')) {
+      handoff = { challenge: asked.get('challenge'), state: asked.get('state'), app: asked.get('app') === 'ios' ? 'ios' : 'mac' };
+      save(handoffKey, handoff);
+    } else {
+      handoff = load(handoffKey);
+    }
+    if (location.hash) history.replaceState(null, '', location.pathname);
+
+    function setCode(value) {
+      const clean = value.replace(/[০-৯]/g, digit => String(digit.charCodeAt(0) - 0x09E6)).replace(/\D/g, '').slice(0, 6);
+      if (code.value !== clean) code.value = clean;
+      for (let index = 0; index < cells.length; index++) {
+        cells[index].textContent = clean[index] || '';
+        cells[index].classList.toggle('is-active', index === Math.min(clean.length, cells.length - 1));
+      }
+      return clean;
+    }
+    function setStep(next) {
+      step = next;
+      for (const name in panels) panels[name].hidden = name !== next;
+      title.textContent = copy.titles[next];
+      email.disabled = next !== 'email';
+      code.disabled = next !== 'code';
+      resend.hidden = next !== 'code';
+      submitLabel.textContent = copy.submit[next];
+      feedback.textContent = '';
+      if (next === 'code') {
+        recipient.textContent = pendingEmail;
+        setCode('');
+      }
+    }
+    function sync() {
+      submit.disabled = changeEmail.disabled = busy;
+      resend.disabled = busy || waitLeft > 0;
+      resend.textContent = waitLeft > 0 ? fill(copy.resendIn, { s: number(waitLeft) }) : copy.resend;
+      submit.classList.toggle('is-busy', busy);
+    }
+    function startWait() {
+      clearInterval(waitTimer);
+      waitLeft = resendWait;
+      waitTimer = setInterval(() => {
+        waitLeft -= 1;
+        if (waitLeft <= 0) clearInterval(waitTimer);
+        sync();
+      }, 1000);
+      sync();
+    }
+
+    function fail(message, extra) {
+      return Object.assign(new Error(message), extra);
+    }
+    async function request(path, payload, signed) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (signed) headers.Authorization = 'Bearer ' + session.token;
+      let response;
+      try {
+        response = await fetch(api + path, {
+          method: 'POST', headers, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000),
+        });
+      } catch {
+        throw fail(copy.offline);
+      }
+      const result = response.status === 204 ? {} : await response.json().catch(() => ({}));
+      if (response.ok) return result;
+      if (signed && response.status === 401) throw fail(copy.expired, { signIn: true });
+      if (response.status === 429) throw fail(copy.wait);
+      if (path === 'account?action=request-code' && response.status === 400) throw fail(copy.badEmail);
+      if (path === 'account?action=verify-code' && [400, 401].includes(response.status)) {
+        throw fail(copy.invalidCode, { wrongCode: true });
+      }
+      throw fail(copy.unavailable);
+    }
+
+    function meter(node, share) {
+      node.hidden = false;
+      node.firstElementChild.style.width = Math.round(Math.max(0, Math.min(1, share)) * 100) + '%';
+    }
+    function showStatus(state) {
+      const plan = state.plan || (state.pro ? 'pro' : 'free');
+      const name = el('account-plan-name');
+      const badge = el('account-plan-badge');
+      const detail = el('account-plan-detail');
+      const note = el('account-plan-note');
+      el('account-loading').hidden = true;
+      el('account-plan-body').hidden = false;
+      el('account-meter').hidden = badge.hidden = note.hidden = true;
+      el('account-upgrade').hidden = plan === 'pro';
+      if (plan === 'pro') {
+        name.textContent = copy.plans.pro;
+        if (state.billing) {
+          badge.textContent = copy.billing[state.billing] || '';
+          badge.hidden = !badge.textContent;
+        }
+        detail.textContent = state.pro_expires_at ? fill(copy.proUntil, { date: day(state.pro_expires_at) }) : copy.proActive;
+      } else if (plan === 'trial') {
+        name.textContent = copy.plans.trial;
+        badge.textContent = fill(state.trial_days_left === 1 ? copy.dayLeft : copy.daysLeft, { n: number(state.trial_days_left) });
+        badge.hidden = false;
+        detail.textContent = fill(copy.trialUntil, { date: day(state.trial_ends_at) });
+        meter(el('account-meter'), state.trial_days_left / 14);
+      } else {
+        name.textContent = copy.plans.free;
+        detail.textContent = copy.freeDetail;
+        if (state.trial_ends_at) {
+          note.textContent = fill(copy.trialEnded, { date: day(state.trial_ends_at) });
+          note.hidden = false;
+        }
+      }
+      if (state.sandbox_pro) {
+        note.textContent = copy.sandboxPro;
+        note.hidden = false;
+      }
+      el('account-usage').hidden = false;
+      el('account-words').textContent = fill(copy.words, { n: number(state.weekly_words) });
+      if (plan === 'free') {
+        el('account-usage-detail').textContent = fill(copy.wordsOfLimit, { limit: number(state.weekly_limit) });
+        meter(el('account-usage-meter'), state.weekly_words / state.weekly_limit);
+      } else {
+        el('account-usage-detail').textContent = copy.wordsUnlimited;
+        el('account-usage-meter').hidden = true;
+      }
+      track('account_viewed', { plan });
+    }
+
+    // A code from /app-signin lets the app redeem this browser's refresh token once.
+    async function handToApp() {
+      handoffPanel.hidden = false;
+      const result = await request('app-signin?action=create', { challenge: handoff.challenge, refresh_token: session.refresh }, true);
+      const link = 'kotha://signin?code=' + encodeURIComponent(result.code) + '&state=' + encodeURIComponent(handoff.state);
+      track('app_signin_handoff', { app: handoff.app });
+      // The app now owns the refresh token, so signing out here must not revoke the shared session.
+      remember({ token: session.token, email: session.email, expires: session.expires, shared: true });
+      handoff = null;
+      save(handoffKey, null);
+      el('account-handoff-title').textContent = copy.handoffReady;
+      el('account-handoff-help').textContent = copy.handoffReadyHelp;
+      openApp.href = link;
+      openApp.hidden = false;
+      location.href = link;
+    }
+
+    async function showDashboard() {
+      signin.hidden = true;
+      dashboard.hidden = false;
+      el('account-email').textContent = session.email;
+      el('account-loading').hidden = false;
+      el('account-plan-body').hidden = true;
+      el('account-usage').hidden = true;
+      try {
+        if (handoff) await handToApp();
+        showStatus(await request('account?action=status', {}, true));
+      } catch (error) {
+        if (error.signIn) {
+          showSignIn(session.email, error.message);
+          return;
+        }
+        el('account-loading').hidden = true;
+        el('account-plan-body').hidden = false;
+        el('account-plan-name').textContent = '';
+        el('account-plan-detail').textContent = error.message || copy.unavailable;
+        if (handoff) {
+          el('account-handoff-title').textContent = copy.handoffFailed;
+          el('account-handoff-help').textContent = copy.handoffFailedHelp;
+        }
+      }
+    }
+    function showSignIn(address, message) {
+      remember(null);
+      dashboard.hidden = true;
+      signin.hidden = false;
+      el('account-app').hidden = !handoff;
+      setStep('email');
+      email.value = address || '';
+      feedback.textContent = message || '';
+      email.focus();
+    }
+
+    async function run(task) {
+      if (busy) return;
+      busy = true;
+      sync();
+      try {
+        await task();
+      } catch (error) {
+        if (error.wrongCode) {
+          setCode('');
+          codeBox.classList.remove('is-wrong');
+          void codeBox.offsetWidth;
+          codeBox.classList.add('is-wrong');
+        }
+        feedback.textContent = error.message || copy.unavailable;
+        (step === 'code' ? code : email).focus();
+      } finally {
+        busy = false;
+        sync();
+      }
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      run(async () => {
+        if (step === 'email') {
+          const address = email.value.trim();
+          if (address.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) throw fail(copy.badEmail);
+          // Supabase refuses a second code for the same address within a minute, so reuse the one already sent.
+          if (address !== sentTo || waitLeft <= 0) {
+            await request('account?action=request-code', { email: address });
+            sentTo = address;
+            startWait();
+            track('signin_code_sent', { surface: 'account' });
+          }
+          pendingEmail = address;
+          setStep('code');
+          code.focus();
+        } else {
+          const token = setCode(code.value);
+          if (token.length < 6) throw fail(copy.shortCode);
+          const result = await request('account?action=verify-code', { email: pendingEmail, token });
+          remember({
+            token: result.access_token,
+            refresh: result.refresh_token,
+            email: (result.user && result.user.email) || pendingEmail,
+            expires: Date.now() + (result.expires_in || 3600) * 1000,
+          });
+          pendingEmail = sentTo = undefined;
+          track('signin_verified', { surface: 'account' });
+          await showDashboard();
+        }
+      });
+    });
+    code.addEventListener('input', () => {
+      feedback.textContent = '';
+      codeBox.classList.remove('is-wrong');
+      if (setCode(code.value).length === 6 && !busy) form.requestSubmit();
+    });
+    code.addEventListener('focus', () => code.setSelectionRange(code.value.length, code.value.length));
+    email.addEventListener('input', () => { feedback.textContent = ''; });
+    resend.addEventListener('click', () => run(async () => {
+      await request('account?action=request-code', { email: pendingEmail });
+      sentTo = pendingEmail;
+      startWait();
+      setCode('');
+      feedback.textContent = copy.resent;
+    }));
+    changeEmail.addEventListener('click', () => {
+      setStep('email');
+      email.focus();
+      email.select();
+    });
+    el('account-sign-out').addEventListener('click', () => {
+      const current = session;
+      showSignIn();
+      handoffPanel.hidden = true;
+      if (current && !current.shared) {
+        fetch(api + 'account?action=sign-out', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + current.token }, body: '{}',
+        }).catch(() => {});
+      }
+    });
+
+    const saved = load(storeKey);
+    session = saved && saved.token && saved.email && saved.expires > Date.now() + 60000 ? saved : null;
+    // An app sign-in needs a refresh token to hand over. A session that already gave its token away must verify again.
+    if (session && !(handoff && !session.refresh)) {
+      showDashboard();
+    } else {
+      showSignIn(session ? session.email : '');
+    }
+    sync();
+  })();
+</script>
+</main>
+<footer><a class="brand" href="../#top"><img src="../app-icon.png" alt="" width="40" height="40">SkribeFlow</a>
+<div class="contact" id="contact"><strong>Contact</strong> · <a href="https://emroze.dev/">Abdullah Emroze</a><br>
+<a href="mailto:emrozeae@gmail.com">emrozeae@gmail.com</a></div>
+<a href="https://lipikar.io/account/" lang="bn">লিপিকার · বাংলা ↗</a><nav class="policy-links"><a href="../account/">Account</a><a href="../terms/">Terms of Service</a><a href="../privacy/">Privacy Policy</a><a href="../refunds/">Refund Policy</a></nav></footer>
+</body></html>
