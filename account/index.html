@@ -56,6 +56,11 @@
       <p id="account-handoff-help">One moment while your sign-in is prepared.</p>
       <a class="checkout-primary" id="account-open-app" href="#" hidden>Open the app</a>
     </div>
+    <div class="account-panel" id="account-download-panel">
+      <h2>Get the Mac app</h2>
+      <p id="account-download-help">For Apple silicon Macs with macOS 26 or later. Open the file, drag the app to Applications, then sign in with this email.</p>
+      <a class="checkout-primary" id="account-download" href="https://download.skribeflow.io/SkribeFlow-0.1.27.dmg">Download for Mac</a>
+    </div>
     <div class="account-panel" id="account-plan" aria-live="polite">
       <p class="account-loading" id="account-loading"><span class="checkout-spinner" aria-hidden="true"></span>Loading your plan…</p>
       <div id="account-plan-body" hidden>
@@ -78,12 +83,14 @@
 </section>
 <script>
   (() => {
-    const copy = {"bengaliDigits": false, "titles": {"email": "Sign in to your account", "code": "Enter the code"}, "submit": {"email": "Email me a code", "code": "Sign in"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Checkout is unavailable. Try again or contact us.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}.", "locale": "en-GB", "plans": {"pro": "Pro", "trial": "Pro demo", "free": "Free"}, "billing": {"monthly": "Monthly", "yearly": "Yearly"}, "proUntil": "Your current period runs until {date}.", "daysLeft": "{n} days left", "dayLeft": "{n} day left", "trialUntil": "All Pro features until {date}. After that your account continues on the Free plan.", "trialEnded": "Your 14-day Pro demo ended on {date}.", "freeDetail": "2,000 dictation words per week on Mac and iPhone.", "sandboxPro": "Sandbox Pro is active on this account for testing.", "words": "{n} words dictated", "wordsOfLimit": "of {limit} words on the Free plan. The count restarts every Monday.", "wordsUnlimited": "Your plan has no weekly limit.", "handoffReady": "Return to the app", "handoffReadyHelp": "Your browser may ask to open SkribeFlow. Allow it to finish signing in. The link works for 2 minutes.", "handoffFailed": "Could not connect the app", "handoffFailedHelp": "Go back to the app and choose Sign in again."};
+    const copy = {"bengaliDigits": false, "titles": {"email": "Sign in to your account", "code": "Enter the code"}, "submit": {"email": "Email me a code", "code": "Sign in"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Checkout is unavailable. Try again or contact us.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}.", "locale": "en-GB", "plans": {"pro": "Pro", "trial": "Pro demo", "free": "Free"}, "billing": {"monthly": "Monthly", "yearly": "Yearly"}, "proUntil": "Your current period runs until {date}.", "daysLeft": "{n} days left", "dayLeft": "{n} day left", "trialUntil": "All Pro features until {date}. After that your account continues on the Free plan.", "trialEnded": "Your 14-day Pro demo ended on {date}.", "freeDetail": "2,000 dictation words per week on Mac and iPhone.", "sandboxPro": "Sandbox Pro is active on this account for testing.", "words": "{n} words dictated", "wordsOfLimit": "of {limit} words on the Free plan. The count restarts every Monday.", "wordsUnlimited": "Your plan has no weekly limit.", "handoffReady": "Return to the app", "handoffReadyHelp": "Your browser may ask to open SkribeFlow. Allow it to finish signing in. The link works for 2 minutes.", "handoffFailed": "Could not connect the app", "handoffFailedHelp": "Go back to the app and choose Sign in again.", "downloadStarted": "Your download has started. If it has not, use the button."};
     const api = 'https://skribeflow-api.vercel.app/api/';
     const storeKey = 'checkout-session';
     const handoffKey = 'app-signin';
     const resendWait = 60;
     const track = window.track || (() => {});
+    // An iPad also reports a Mac platform, but it has touch points.
+    const onMac = /Mac/.test(navigator.platform) && !navigator.maxTouchPoints;
     const el = id => document.getElementById(id);
     const signin = el('account-signin');
     const dashboard = el('account-dashboard');
@@ -279,9 +286,13 @@
       location.href = link;
     }
 
+    el('account-download').addEventListener('click', () => track('download_started', { surface: 'account' }));
+
     async function showDashboard() {
       signin.hidden = true;
       dashboard.hidden = false;
+      // A sign-in that came from the app means the app is already installed.
+      el('account-download-panel').hidden = Boolean(handoff);
       el('account-email').textContent = session.email;
       el('account-loading').hidden = false;
       el('account-plan-body').hidden = true;
@@ -364,7 +375,13 @@
           });
           pendingEmail = sentTo = undefined;
           track('signin_verified', { surface: 'account' });
+          const fromApp = Boolean(handoff);
           await showDashboard();
+          // A new sign-in on a Mac starts the app download once. The button stays for later.
+          if (!fromApp && onMac && session) {
+            el('account-download-help').textContent = copy.downloadStarted;
+            el('account-download').click();
+          }
         }
       });
     });
