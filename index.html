@@ -70,8 +70,7 @@
       <p class="annual">Billed annually <strong>$49.99</strong> / year <span class="plan-savings">Save 30%</span></p>
       <ul><li>Unlimited dictation and personal dictionary entries</li><li>Advanced AI correction and custom writing styles</li><li>Unlimited meeting recordings and summaries</li><li>Full dictation history</li></ul>
       <div class="plan-checkout">
-  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b61ta4pt9prjct6d051z9" data-plan="monthly" disabled>Monthly · $5.99 USD</button>
-  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b67hfxxckv9rnkmemk623" data-plan="yearly" disabled>Yearly · $49.99 USD</button>
+  <button class="plan-link" type="button" data-checkout data-monthly-price="pri_01ma4b61ta4pt9prjct6d051z9" data-yearly-price="pri_01ma4b67hfxxckv9rnkmemk623" disabled>Get Pro</button>
 </div>
 <p class="checkout-account" id="checkout-account" hidden>Signed in as <b id="checkout-account-email" dir="auto"></b>. <button class="checkout-text" type="button" id="checkout-sign-out">Use another email</button></p>
 <p role="status" id="checkout-status">Loading card checkout…</p>
@@ -118,7 +117,7 @@
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
   (() => {
-    const copy = {"bengaliDigits": false, "titles": {"email": "Enter your email", "code": "Enter the code", "opening": "Opening secure payment…", "retry": "Payment did not open"}, "submit": {"email": "Email me a code", "code": "Continue to payment", "retry": "Try again"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Checkout is unavailable. Try again or contact us.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active on {email}. Open SkribeFlow and sign in with this email.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}."};
+    const copy = {"bengaliDigits": false, "titles": {"plan": "Choose your plan", "email": "Enter your email", "code": "Enter the code", "opening": "Opening secure payment…", "retry": "Payment did not open"}, "submit": {"plan": "Continue to payment", "email": "Email me a code", "code": "Continue to payment", "retry": "Try again"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Checkout is unavailable. Try again or contact us.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active on {email}. Open SkribeFlow and sign in with this email.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}."};
     const sandbox = true;
     const api = 'https://skribeflow-api.vercel.app/api/';
     const storeKey = 'checkout-session';
@@ -129,7 +128,7 @@
     const account = el('checkout-account');
     const accountEmail = el('checkout-account-email');
     const signOut = el('checkout-sign-out');
-    const buttons = document.querySelectorAll('#pricing [data-paddle-price]');
+    const buttons = document.querySelectorAll('#pricing [data-checkout]');
     const dialog = el('checkout-dialog');
     const form = el('checkout-login');
     const title = el('checkout-title');
@@ -206,7 +205,7 @@
       step = next;
       for (const name in panels) panels[name].hidden = name !== next;
       title.textContent = copy.titles[next];
-      const paying = next === 'opening' || next === 'retry';
+      const paying = next === 'opening' || next === 'retry' || next === 'plan';
       stages[0].classList.toggle('is-done', paying);
       stages[0].toggleAttribute('aria-current', !paying);
       stages[1].toggleAttribute('aria-current', paying);
@@ -442,15 +441,12 @@
       for (const button of buttons) {
         button.addEventListener('click', () => {
           note('');
-          plans.value = button.dataset.plan;
-          track('checkout_started', { plan: button.dataset.plan, signed_in: Boolean(session) });
-          if (session) {
-            run(openCheckout);
-            return;
-          }
-          if (step !== 'code') setStep('email');
+          track('checkout_started', { signed_in: Boolean(session) });
+          // The plan is picked inside the dialog. A signed-in visitor skips the email steps.
+          if (session) setStep('plan');
+          else if (step !== 'code') setStep('email');
           dialog.showModal();
-          (step === 'code' ? code : email).focus();
+          if (!session) (step === 'code' ? code : email).focus();
         });
       }
       sync();
