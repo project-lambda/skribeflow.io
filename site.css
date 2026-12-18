@@ -127,3 +127,15 @@ footer{flex-wrap:wrap;gap:18px}
   header .brand { font-size: 18px; gap: 5px; }
   header .brand img { width: 34px; height: 34px; }
 }
+
+.plan-checkout { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.plan-checkout button:disabled { opacity: 0.65; cursor: wait; }
+#checkout-status:not(:empty) { margin-top: 10px; }
+
+footer .policy-links {
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 14px;
+}
+footer .policy-links > a { display: inline; text-decoration: underline; text-underline-offset: 3px; }
