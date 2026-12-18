@@ -362,6 +362,17 @@ html[lang=bn] .account-label { letter-spacing: 0; }
 .account-plan-name strong { color: var(--ink); }
 .account .plan-link:hover { background: #582953; color: #fff; }
 
+.compare-scroll { margin: 26px 0 6px; overflow-x: auto; }
+.compare table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 16px; line-height: 1.55; }
+.compare caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.compare th, .compare td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.compare thead th { border-bottom: 2px solid var(--ink); font-size: 15px; }
+.compare tbody th { width: 24%; font-weight: 650; }
+.compare td:nth-child(2), .compare thead th:nth-child(2) { background: #f8eff2; }
+.compare h2 { margin-top: 30px; }
+.compare ul { padding-left: 22px; font-size: 18px; line-height: 1.8; }
+.compare .compare-note { margin-top: 26px; color: #5d4a5a; font-size: 14px; line-height: 1.6; }
+
 .privacy-focus {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
