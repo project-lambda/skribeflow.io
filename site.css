@@ -5,7 +5,7 @@ body{margin:0;background:#fffaf5;color:var(--ink);font:16px/1.55 -apple-system,B
 header,main,footer{width:min(1180px,90%);margin:auto}
 a{text-decoration:none;color:inherit}
 a:hover{color:var(--berry)}
-header,footer,nav,.brand,.switch,.actions,.button,small,.wave,#bars,.tabs{display:flex;align-items:center}
+header,footer,nav,.brand,.switch,.actions,.button,small,.wave,#bars{display:flex;align-items:center}
 header,footer{justify-content:space-between;padding:24px 0}
 header{border-bottom:1px solid var(--line)}
 nav{gap:34px;font-weight:500}
@@ -42,13 +42,9 @@ p{color:#695a66;line-height:1.65}
 #bars span{background:#ffa9c2;border-radius:3px;width:3px;animation:pulse 1.3s ease-in-out infinite alternate}
 @keyframes pulse{to{transform:scaleY(.32)}}
 h2{font-size:clamp(38px,4vw,58px);line-height:1.2;margin:12px 0}
-#demo{background:#f5e9eb;padding:5%;text-align:center;border-radius:30px}
-.tabs{justify-content:center;gap:6px;margin:28px auto;flex-wrap:wrap}
 button{font:inherit;border:0;background:transparent;border-radius:30px;padding:9px 18px;cursor:pointer;color:var(--ink)}
 button[aria-pressed=true]{color:white;background:var(--ink)}
-.compare,.cards,#faq{display:grid;gap:24px;grid-template-columns:1fr 1fr;text-align:left}
-.compare div{border-radius:20px;padding:28px;background:#fffaf5}
-.compare p{margin-top:12px;font-size:20px;color:var(--ink)}
+.cards,#faq{display:grid;gap:24px;grid-template-columns:1fr 1fr;text-align:left}
 b{color:var(--berry)}
 #features,#faq{padding:85px 0;border-bottom:1px solid var(--line)}
 .cards{grid-template-columns:repeat(3,1fr);gap:5%;margin-top:42px}
@@ -58,7 +54,7 @@ details{padding:20px 0;border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-size:18px;font-weight:600}
 details p{margin-top:14px}
 @media(max-width:850px){
-.hero,.cards,.compare,#faq{grid-template-columns:1fr;gap:26px}
+.hero,.cards,#faq{grid-template-columns:1fr;gap:26px}
 .hero{padding:42px 0}
 .scene{width:min(100%,560px);margin:10px auto}
 .hero p{max-width:590px}
@@ -75,10 +71,7 @@ header{padding:16px 0}
 .message{font-size:16px}
 .bar{padding:10px;font-size:12px}
 .mail{width:86%}
-#demo{padding:30px 12px}
 button{padding:8px 10px;font-size:14px}
-.compare{gap:12px}
-.compare div{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#bars span{animation:none}}
 .guides{padding:54px 0;border-bottom:1px solid var(--line)}
@@ -363,15 +356,19 @@ html[lang=bn] .account-label { letter-spacing: 0; }
 .account .plan-link:hover { background: #582953; color: #fff; }
 
 .compare-scroll { margin: 26px 0 6px; overflow-x: auto; }
-.compare table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 16px; line-height: 1.55; }
-.compare caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.compare th, .compare td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.compare thead th { border-bottom: 2px solid var(--ink); font-size: 15px; }
-.compare tbody th { width: 24%; font-weight: 650; }
-.compare td:nth-child(2), .compare thead th:nth-child(2) { background: #f8eff2; }
-.compare h2 { margin-top: 30px; }
-.compare ul { padding-left: 22px; font-size: 18px; line-height: 1.8; }
-.compare .compare-note { margin-top: 26px; color: #5d4a5a; font-size: 14px; line-height: 1.6; }
+.compare-scroll table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 16px; line-height: 1.55; }
+.compare-scroll caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.compare-scroll th, .compare-scroll td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.compare-scroll thead th { border-bottom: 2px solid var(--ink); font-size: 15px; }
+.compare-scroll tbody th { width: 24%; font-weight: 650; }
+.compare-scroll td:nth-child(2), .compare-scroll thead th:nth-child(2) { background: #f8eff2; }
+.guide.compare h2 { margin-top: 30px; }
+.guide.compare h3 { margin-top: 24px; font-size: 21px; line-height: 1.4; }
+.guide.compare ul { padding-left: 22px; font-size: 18px; line-height: 1.8; }
+.compare-note { margin-top: 26px; color: #5d4a5a; font-size: 14px; line-height: 1.6; }
+.versus > p { max-width: 760px; font-size: 19px; line-height: 1.7; }
+.versus .versus-more { margin-top: 18px; font-size: 17px; font-weight: 650; }
+.versus .compare-note { margin-top: 10px; }
 
 .privacy-focus {
   display: grid;
