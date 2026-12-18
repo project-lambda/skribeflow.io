@@ -96,7 +96,10 @@
       form.hidden = true;
       status.textContent = '';
       openedPlan = choice;
-      Paddle.Checkout.open({ transactionId: result.transaction_id });
+      Paddle.Checkout.open({
+        transactionId: result.transaction_id,
+        customer: { email: result.customer_email },
+      });
     }
     async function run(task) {
       if (busy) return;
