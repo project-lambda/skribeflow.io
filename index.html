@@ -53,7 +53,7 @@
 <section id="pricing" aria-labelledby="pricing-title">
   <div class="pricing-heading">
     <h2 id="pricing-title">Pricing</h2>
-    <p>Planned launch pricing in USD. Mac and iPhone are included in both plans. Subscriptions open at launch.</p>
+    <p>Sandbox checkout for testing. Use a Paddle test card.</p>
   </div>
   <div class="plan-grid">
     <article class="plan">
@@ -61,7 +61,7 @@
       <p>For occasional dictation.</p>
       <div class="plan-price"><strong>$0</strong></div>
       <ul><li>2,000 dictation words per week</li><li>Bangla, English and mixed language dictation</li><li>Basic punctuation and offline processing</li><li>20 personal dictionary entries</li><li>2 meeting recordings and summaries per month</li></ul>
-      <a class="plan-link" href="#compare">See how it compares</a>
+      <a class="plan-link" href="/account/" onclick="window.track&&track('plan_clicked',{plan:'free'})">Create a free account</a>
     </article>
     <article class="plan plan-pro">
       <h3>Pro</h3>
@@ -69,7 +69,398 @@
       <div class="plan-price"><strong>$5.99</strong> <span>/ month</span></div>
       <p class="annual">Billed annually <strong>$49.99</strong> / year <span class="plan-savings">Save 30%</span></p>
       <ul><li>Unlimited dictation and personal dictionary entries</li><li>Advanced AI correction and custom writing styles</li><li>Unlimited meeting recordings and summaries</li><li>Full dictation history</li></ul>
-      <a class="plan-link" href="#contact">Ask about Pro</a>
+      <div class="plan-checkout">
+  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b61ta4pt9prjct6d051z9" data-plan="monthly" disabled>Monthly · $5.99 USD</button>
+  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b67hfxxckv9rnkmemk623" data-plan="yearly" disabled>Yearly · $49.99 USD</button>
+</div>
+<p class="checkout-account" id="checkout-account" hidden>Signed in as <b id="checkout-account-email" dir="auto"></b>. <button class="checkout-text" type="button" id="checkout-sign-out">Use another email</button></p>
+<p role="status" id="checkout-status">Loading card checkout…</p>
+<dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+  <form class="checkout-dialog-panel" id="checkout-login" novalidate>
+    <button class="checkout-close" id="checkout-close" type="button" aria-label="Close">×</button>
+    <ol class="checkout-progress" id="checkout-progress">
+      <li data-stage="verify"><span aria-hidden="true">1</span>Verify email</li>
+      <li data-stage="pay"><span aria-hidden="true">2</span>Payment</li>
+    </ol>
+    <h2 id="checkout-title">Enter your email</h2>
+    <fieldset class="checkout-plans">
+      <legend>SkribeFlow Pro plan</legend>
+      <label><input type="radio" name="plan" value="monthly" checked><span class="checkout-plan"><b>Monthly</b><span>$5.99 USD / month</span></span></label>
+      <label><input type="radio" name="plan" value="yearly"><span class="checkout-plan"><b>Yearly <em>Save 30%</em></b><span>$49.99 USD / year</span></span></label>
+    </fieldset>
+    <div id="checkout-email-step">
+      <label for="checkout-email">Email address</label>
+      <input id="checkout-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" aria-describedby="checkout-email-help">
+      <p class="checkout-help" id="checkout-email-help">Pro is added to this email. Use the same one to sign in to the SkribeFlow app. No password needed.</p>
+    </div>
+    <div id="checkout-code-step" hidden>
+      <p class="checkout-sent">We sent a 6-digit code to <b id="checkout-recipient" dir="auto"></b>. <button class="checkout-text" type="button" id="checkout-change-email">Change email</button></p>
+      <label for="checkout-code">6-digit code</label>
+      <div class="checkout-code" id="checkout-code-box">
+        <input id="checkout-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="checkout-code-help">
+        <div class="checkout-code-cells" id="checkout-code-cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <p class="checkout-help" id="checkout-code-help">It can take a minute to arrive. Check your spam folder too. The code works for 10 minutes.</p>
+    </div>
+    <div class="checkout-opening" id="checkout-opening-step" hidden>
+      <span class="checkout-spinner" aria-hidden="true"></span>
+      <p>Your email is verified. Paddle is loading the card form.</p>
+    </div>
+    <p class="checkout-feedback" id="checkout-feedback" role="alert"></p>
+    <button class="checkout-primary" id="checkout-login-submit" type="submit"><span class="checkout-spinner" aria-hidden="true"></span><span id="checkout-submit-label">Email me a code</span></button>
+    <button class="checkout-text checkout-resend" type="button" id="checkout-resend" hidden>Resend code</button>
+    <p class="checkout-secure">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span>Paddle handles the card payment and shows the total before you pay.</span>
+    </p>
+  </form>
+</dialog>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  (() => {
+    const copy = {"bengaliDigits": false, "titles": {"email": "Enter your email", "code": "Enter the code", "opening": "Opening secure payment…", "retry": "Payment did not open"}, "submit": {"email": "Email me a code", "code": "Continue to payment", "retry": "Try again"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Checkout is unavailable. Try again or contact us.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active on {email}. Open SkribeFlow and sign in with this email.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}."};
+    const sandbox = true;
+    const api = 'https://skribeflow-api.vercel.app/api/';
+    const storeKey = 'checkout-session';
+    const resendWait = 60;
+    const track = window.track || (() => {});
+    const el = id => document.getElementById(id);
+    const status = el('checkout-status');
+    const account = el('checkout-account');
+    const accountEmail = el('checkout-account-email');
+    const signOut = el('checkout-sign-out');
+    const buttons = document.querySelectorAll('#pricing [data-paddle-price]');
+    const dialog = el('checkout-dialog');
+    const form = el('checkout-login');
+    const title = el('checkout-title');
+    const stages = el('checkout-progress').children;
+    const panels = { email: el('checkout-email-step'), code: el('checkout-code-step'), opening: el('checkout-opening-step') };
+    const email = el('checkout-email');
+    const code = el('checkout-code');
+    const codeBox = el('checkout-code-box');
+    const cells = el('checkout-code-cells').children;
+    const recipient = el('checkout-recipient');
+    const submit = el('checkout-login-submit');
+    const submitLabel = el('checkout-submit-label');
+    const changeEmail = el('checkout-change-email');
+    const resend = el('checkout-resend');
+    const feedback = el('checkout-feedback');
+    const close = el('checkout-close');
+    const plans = form.elements.plan;
+    let session;
+    let step;
+    let pendingEmail;
+    let sentTo;
+    let waitLeft = 0;
+    let waitTimer;
+    let openedPlan;
+    let handoff;
+    let busy = false;
+
+    function digits(value) {
+      return copy.bengaliDigits ? String(value).replace(/\d/g, digit => '০১২৩৪৫৬৭৮৯'[digit]) : String(value);
+    }
+
+    // The session lasts for this tab only, so a reload or a second plan does not ask for another code.
+    function remember(value) {
+      session = value;
+      try {
+        if (value) sessionStorage.setItem(storeKey, JSON.stringify(value));
+        else sessionStorage.removeItem(storeKey);
+      } catch {
+        // Private browsing can block storage. The session then lasts until the page reloads.
+      }
+      account.hidden = !value;
+      accountEmail.textContent = value ? value.email : '';
+    }
+    function restore() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(storeKey));
+        if (saved && saved.token && saved.email && saved.expires > Date.now() + 60000) return saved;
+      } catch {
+        // Fall through to a signed-out page.
+      }
+      return null;
+    }
+
+    function note(message, kind) {
+      status.textContent = message;
+      status.dataset.kind = kind || '';
+    }
+    function say(message) {
+      if (dialog.open) feedback.textContent = message;
+      else note(message, message ? 'error' : '');
+    }
+
+    function setCode(value) {
+      const clean = value.replace(/[০-৯]/g, digit => String(digit.charCodeAt(0) - 0x09E6)).replace(/\D/g, '').slice(0, 6);
+      if (code.value !== clean) code.value = clean;
+      for (let index = 0; index < cells.length; index++) {
+        cells[index].textContent = clean[index] || '';
+        cells[index].classList.toggle('is-active', index === Math.min(clean.length, cells.length - 1));
+      }
+      return clean;
+    }
+
+    function setStep(next) {
+      step = next;
+      for (const name in panels) panels[name].hidden = name !== next;
+      title.textContent = copy.titles[next];
+      const paying = next === 'opening' || next === 'retry';
+      stages[0].classList.toggle('is-done', paying);
+      stages[0].toggleAttribute('aria-current', !paying);
+      stages[1].toggleAttribute('aria-current', paying);
+      email.disabled = next !== 'email';
+      code.disabled = next !== 'code';
+      submit.hidden = next === 'opening';
+      resend.hidden = next !== 'code';
+      submitLabel.textContent = copy.submit[next] || '';
+      feedback.textContent = '';
+      if (next === 'code') {
+        recipient.textContent = pendingEmail;
+        setCode('');
+      }
+    }
+
+    function sync() {
+      submit.disabled = close.disabled = changeEmail.disabled = signOut.disabled = busy;
+      resend.disabled = busy || waitLeft > 0;
+      resend.textContent = waitLeft > 0 ? copy.resendIn.replace('{s}', digits(waitLeft)) : copy.resend;
+      for (const button of buttons) button.disabled = busy;
+      for (const plan of plans) plan.disabled = busy;
+      submit.classList.toggle('is-busy', busy);
+      if (busy) form.setAttribute('aria-busy', 'true');
+      else form.removeAttribute('aria-busy');
+    }
+    function startWait() {
+      clearInterval(waitTimer);
+      waitLeft = resendWait;
+      waitTimer = setInterval(() => {
+        waitLeft -= 1;
+        if (waitLeft <= 0) clearInterval(waitTimer);
+        sync();
+      }, 1000);
+      sync();
+    }
+
+    function fail(message, extra) {
+      return Object.assign(new Error(message), extra);
+    }
+    async function request(path, payload, signed) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (signed) headers.Authorization = 'Bearer ' + session.token;
+      let response;
+      try {
+        response = await fetch(api + path, {
+          method: 'POST', headers, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000),
+        });
+      } catch {
+        throw fail(copy.offline);
+      }
+      const result = response.status === 204 ? {} : await response.json().catch(() => ({}));
+      if (response.ok) return result;
+      if (signed && response.status === 401) throw fail(copy.expired, { signIn: true });
+      if (response.status === 429) throw fail(copy.wait);
+      if (path === 'account?action=request-code' && response.status === 400) throw fail(copy.badEmail);
+      if (path === 'account?action=verify-code' && [400, 401].includes(response.status)) {
+        throw fail(copy.invalidCode, { wrongCode: true });
+      }
+      throw fail(copy.unavailable);
+    }
+
+    async function sendCode(address) {
+      // Supabase refuses a second code for the same address within a minute, so reuse the one already sent.
+      if (address !== sentTo || waitLeft <= 0) {
+        await request('account?action=request-code', { email: address });
+        sentTo = address;
+        startWait();
+        track('signin_code_sent', { surface: 'checkout' });
+      }
+      pendingEmail = address;
+      setStep('code');
+      code.focus();
+    }
+
+    async function openCheckout() {
+      const plan = plans.value;
+      if (dialog.open) setStep('opening');
+      else note(copy.opening);
+      const result = await request('checkout', { plan }, true);
+      if (result.environment !== (sandbox ? 'sandbox' : 'live') || !/^txn_[a-z0-9]+$/.test(result.transaction_id)) {
+        throw fail(copy.unavailable);
+      }
+      openedPlan = plan;
+      track('checkout_opened', { plan });
+      Paddle.Checkout.open({
+        transactionId: result.transaction_id,
+        customer: { email: result.customer_email },
+      });
+      // Keep the progress view until Paddle has drawn its overlay, so the screen never looks idle.
+      await new Promise(resolve => {
+        handoff = resolve;
+        setTimeout(resolve, 6000);
+      });
+      handoff = undefined;
+      if (dialog.open) dialog.close();
+      if (status.dataset.kind !== 'error') note('');
+    }
+
+    async function run(task) {
+      if (busy) return;
+      busy = true;
+      sync();
+      try {
+        await task();
+      } catch (error) {
+        if (error.signIn) {
+          const last = session ? session.email : '';
+          remember(null);
+          setStep('email');
+          email.value = last;
+          if (!dialog.open) {
+            note('');
+            dialog.showModal();
+          }
+        } else if (step === 'opening') {
+          setStep('retry');
+        }
+        if (error.wrongCode) {
+          setCode('');
+          codeBox.classList.remove('is-wrong');
+          void codeBox.offsetWidth;
+          codeBox.classList.add('is-wrong');
+        }
+        say(error.message || copy.unavailable);
+      } finally {
+        busy = false;
+        sync();
+        if (dialog.open) (step === 'email' ? email : step === 'code' ? code : submit).focus();
+      }
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      run(async () => {
+        if (step === 'email') {
+          const address = email.value.trim();
+          if (address.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) throw fail(copy.badEmail);
+          await sendCode(address);
+        } else if (step === 'code') {
+          const token = setCode(code.value);
+          if (token.length < 6) throw fail(copy.shortCode);
+          const result = await request('account?action=verify-code', { email: pendingEmail, token });
+          remember({
+            token: result.access_token,
+            refresh: result.refresh_token,
+            email: (result.user && result.user.email) || pendingEmail,
+            expires: Date.now() + (result.expires_in || 3600) * 1000,
+          });
+          pendingEmail = sentTo = undefined;
+          track('signin_verified', { surface: 'checkout' });
+          await openCheckout();
+        } else {
+          await openCheckout();
+        }
+      });
+    });
+
+    code.addEventListener('input', () => {
+      feedback.textContent = '';
+      codeBox.classList.remove('is-wrong');
+      if (setCode(code.value).length === 6 && !busy) form.requestSubmit();
+    });
+    code.addEventListener('focus', () => code.setSelectionRange(code.value.length, code.value.length));
+    email.addEventListener('input', () => { feedback.textContent = ''; });
+
+    resend.addEventListener('click', () => run(async () => {
+      await request('account?action=request-code', { email: pendingEmail });
+      sentTo = pendingEmail;
+      startWait();
+      setCode('');
+      feedback.textContent = copy.resent;
+    }));
+    changeEmail.addEventListener('click', () => {
+      setStep('email');
+      email.focus();
+      email.select();
+    });
+    signOut.addEventListener('click', () => {
+      // A session handed to the app is shared with it, so only forget it here.
+      const token = session && !session.shared && session.token;
+      remember(null);
+      setStep('email');
+      email.value = '';
+      note('');
+      if (token) {
+        fetch(api + 'account?action=sign-out', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: '{}',
+        }).catch(() => {});
+      }
+    });
+
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog && !busy) dialog.close();
+    });
+    dialog.addEventListener('cancel', event => {
+      if (busy) event.preventDefault();
+    });
+
+    async function confirmPro(plan, address) {
+      for (let attempt = 0; attempt < 10; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 3000));
+        try {
+          const state = await request('account?action=status', {}, true);
+          if (sandbox ? state.sandbox_plans?.includes(plan) : (state.paid ?? state.pro)) {
+            note(copy.proActive.replace('{email}', address), 'success');
+            return;
+          }
+        } catch {
+          // Payment succeeded. Keep checking until the attempts run out.
+        }
+      }
+      note(copy.proPending.replace('{email}', address), 'success');
+    }
+
+    remember(restore());
+    setStep('email');
+    try {
+      if (sandbox) Paddle.Environment.set('sandbox');
+      Paddle.Initialize({
+        token: "test_83a552107b7023cc6874748afc7",
+        checkout: { settings: { displayMode: 'overlay', allowedPaymentMethods: ['card'] } },
+        eventCallback(event) {
+          if (handoff && (event.name === 'checkout.loaded' || event.name === 'checkout.error')) handoff();
+          if (event.name === 'checkout.error') note(copy.unavailable, 'error');
+          if (event.name === 'checkout.completed') {
+            note(copy.completed, 'success');
+            track('checkout_completed', { plan: openedPlan });
+            if (session && openedPlan) void confirmPro(openedPlan, session.email);
+          }
+        },
+      });
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          note('');
+          plans.value = button.dataset.plan;
+          track('checkout_started', { plan: button.dataset.plan, signed_in: Boolean(session) });
+          if (session) {
+            run(openCheckout);
+            return;
+          }
+          if (step !== 'code') setStep('email');
+          dialog.showModal();
+          (step === 'code' ? code : email).focus();
+        });
+      }
+      sync();
+      note('');
+    } catch {
+      note(copy.unavailable, 'error');
+    }
+  })();
+</script>
+
     </article>
   </div>
 </section>
