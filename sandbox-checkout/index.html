@@ -16,7 +16,7 @@
       <p>For occasional dictation.</p>
       <div class="plan-price"><strong>$0</strong></div>
       <ul><li>2,000 dictation words per week</li><li>Bangla, English and mixed language dictation</li><li>Basic punctuation and offline processing</li><li>20 personal dictionary entries</li><li>2 meeting recordings and summaries per month</li></ul>
-      <a class="plan-link" href="/#demo">Try the demo</a>
+      <a class="plan-link" href="account/index.html" onclick="window.track&&track('plan_clicked',{plan:'free'})">Create a free account</a>
     </article>
     <article class="plan plan-pro">
       <h3>Pro</h3>
@@ -25,11 +25,11 @@
       <p class="annual">Billed annually <strong>$49.99</strong> / year <span class="plan-savings">Save 30%</span></p>
       <ul><li>Unlimited dictation and personal dictionary entries</li><li>Advanced AI correction and custom writing styles</li><li>Unlimited meeting recordings and summaries</li><li>Full dictation history</li></ul>
       <div class="plan-checkout">
-  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b61ta4pt9prjct6d051z9" data-plan="monthly" disabled>Monthly · $5.99 USD</button>
-  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b67hfxxckv9rnkmemk623" data-plan="yearly" disabled>Yearly · $49.99 USD</button>
+  <button class="plan-link" type="button" data-checkout data-monthly-price="pri_01ma4b61ta4pt9prjct6d051z9" data-yearly-price="pri_01ma4b67hfxxckv9rnkmemk623" disabled>Get Pro</button>
 </div>
 <p class="checkout-account" id="checkout-account" hidden>Signed in as <b id="checkout-account-email" dir="auto"></b>. <button class="checkout-text" type="button" id="checkout-sign-out">Use another email</button></p>
 <p role="status" id="checkout-status">Loading card checkout…</p>
+<p class="checkout-account" id="checkout-download" hidden>Next, get the Mac app (macOS 26 or later, Apple silicon): <a id="checkout-download-link" href="https://download.skribeflow.io/SkribeFlow-0.1.28.dmg">Download for Mac</a></p>
 <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
   <form class="checkout-dialog-panel" id="checkout-login" novalidate>
     <button class="checkout-close" id="checkout-close" type="button" aria-label="Close">×</button>
@@ -73,18 +73,20 @@
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
   (() => {
-    const copy = {"bengaliDigits": false, "titles": {"email": "Enter your email", "code": "Enter the code", "opening": "Opening secure payment…", "retry": "Payment did not open"}, "submit": {"email": "Email me a code", "code": "Continue to payment", "retry": "Try again"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Checkout is unavailable. Try again or contact us.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active on {email}. Open SkribeFlow and sign in with this email.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}."};
+    const copy = {"bengaliDigits": false, "titles": {"plan": "Choose your plan", "email": "Enter your email", "code": "Enter the code", "opening": "Opening secure payment…", "retry": "Payment did not open"}, "submit": {"plan": "Continue to payment", "email": "Email me a code", "code": "Continue to payment", "retry": "Try again"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Checkout is unavailable. Try again or contact us.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active on {email}. Open SkribeFlow and sign in with this email.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}."};
     const sandbox = true;
     const api = 'https://skribeflow-api.vercel.app/api/';
     const storeKey = 'checkout-session';
     const resendWait = 60;
     const track = window.track || (() => {});
+    // An iPad also reports a Mac platform, but it has touch points.
+    const onMac = /Mac/.test(navigator.platform) && !navigator.maxTouchPoints;
     const el = id => document.getElementById(id);
     const status = el('checkout-status');
     const account = el('checkout-account');
     const accountEmail = el('checkout-account-email');
     const signOut = el('checkout-sign-out');
-    const buttons = document.querySelectorAll('#pricing [data-paddle-price]');
+    const buttons = document.querySelectorAll('#pricing [data-checkout]');
     const dialog = el('checkout-dialog');
     const form = el('checkout-login');
     const title = el('checkout-title');
@@ -161,7 +163,7 @@
       step = next;
       for (const name in panels) panels[name].hidden = name !== next;
       title.textContent = copy.titles[next];
-      const paying = next === 'opening' || next === 'retry';
+      const paying = next === 'opening' || next === 'retry' || next === 'plan';
       stages[0].classList.toggle('is-done', paying);
       stages[0].toggleAttribute('aria-current', !paying);
       stages[1].toggleAttribute('aria-current', paying);
@@ -240,7 +242,7 @@
       const plan = plans.value;
       if (dialog.open) setStep('opening');
       else note(copy.opening);
-      const result = await request('checkout', { plan }, true);
+      const result = await request('checkout', { plan, environment: sandbox ? 'sandbox' : 'live' }, true);
       if (result.environment !== (sandbox ? 'sandbox' : 'live') || !/^txn_[a-z0-9]+$/.test(result.transaction_id)) {
         throw fail(copy.unavailable);
       }
@@ -377,6 +379,8 @@
       note(copy.proPending.replace('{email}', address), 'success');
     }
 
+    el('checkout-download-link').addEventListener('click', () => track('download_started', { surface: 'checkout' }));
+
     remember(restore());
     setStep('email');
     try {
@@ -390,6 +394,9 @@
           if (event.name === 'checkout.completed') {
             note(copy.completed, 'success');
             track('checkout_completed', { plan: openedPlan });
+            // After paying, offer the Mac app and start its download on a Mac.
+            el('checkout-download').hidden = false;
+            if (onMac) el('checkout-download-link').click();
             if (session && openedPlan) void confirmPro(openedPlan, session.email);
           }
         },
@@ -397,15 +404,12 @@
       for (const button of buttons) {
         button.addEventListener('click', () => {
           note('');
-          plans.value = button.dataset.plan;
-          track('checkout_started', { plan: button.dataset.plan, signed_in: Boolean(session) });
-          if (session) {
-            run(openCheckout);
-            return;
-          }
-          if (step !== 'code') setStep('email');
+          track('checkout_started', { signed_in: Boolean(session) });
+          // The plan is picked inside the dialog. A signed-in visitor skips the email steps.
+          if (session) setStep('plan');
+          else if (step !== 'code') setStep('email');
           dialog.showModal();
-          (step === 'code' ? code : email).focus();
+          if (!session) (step === 'code' ? code : email).focus();
         });
       }
       sync();
