@@ -139,3 +139,48 @@ footer .policy-links {
   font-size: 14px;
 }
 footer .policy-links > a { display: inline; text-decoration: underline; text-underline-offset: 3px; }
+
+#checkout-login {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 16px;
+}
+#checkout-login[hidden], #checkout-login [hidden] { display: none; }
+#checkout-login input {
+  border: 1px solid #c8b9c3;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font: inherit;
+  background: #fffdfb;
+  color: var(--ink);
+}
+#checkout-login button { justify-self: start; }
+
+.privacy-focus {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(22px, 5vw, 66px);
+  align-items: center;
+  padding: clamp(25px, 5vw, 56px);
+  margin-bottom: 44px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: #f6efeb;
+}
+.privacy-focus h2 { margin-top: 0; }
+.privacy-comparison {
+  padding: 20px 22px;
+  background: #fffaf5;
+  border-radius: 18px;
+}
+.privacy-comparison a {
+  display: block;
+  margin-top: 10px;
+  color: var(--berry);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .privacy-focus { grid-template-columns: 1fr; margin-bottom: 30px; }
+}
