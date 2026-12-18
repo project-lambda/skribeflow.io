@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sandbox checkout</title>
+<link rel="stylesheet" href="/site.css">
+<main><section id="pricing" aria-labelledby="pricing-title">
+  <div class="pricing-heading">
+    <h2 id="pricing-title">Pricing</h2>
+    <p>Sandbox checkout for testing. Use a Paddle test card.</p>
+  </div>
+  <div class="plan-grid">
+    <article class="plan">
+      <h3>Free</h3>
+      <p>For occasional dictation.</p>
+      <div class="plan-price"><strong>$0</strong></div>
+      <ul><li>2,000 dictation words per week</li><li>Bangla, English and mixed language dictation</li><li>Basic punctuation and offline processing</li><li>20 personal dictionary entries</li><li>2 meeting recordings and summaries per month</li></ul>
+      <a class="plan-link" href="/#demo">Try the demo</a>
+    </article>
+    <article class="plan plan-pro">
+      <h3>Pro</h3>
+      <p>For daily dictation and meetings.</p>
+      <div class="plan-price"><strong>$5.99</strong> <span>/ month</span></div>
+      <p class="annual">Billed annually <strong>$49.99</strong> / year <span class="plan-savings">Save 30%</span></p>
+      <ul><li>Unlimited dictation and personal dictionary entries</li><li>Advanced AI correction and custom writing styles</li><li>Unlimited meeting recordings and summaries</li><li>Full dictation history</li></ul>
+      <div class="plan-checkout">
+  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b61ta4pt9prjct6d051z9" disabled>Monthly · $5.99 USD</button>
+  <button class="plan-link" type="button" data-paddle-price="pri_01ma4b67hfxxckv9rnkmemk623" disabled>Yearly · $49.99 USD</button>
+</div>
+<p role="status" id="checkout-status">Loading card checkout…</p>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  (() => {
+    const status = document.getElementById('checkout-status');
+    const buttons = document.querySelectorAll('#pricing [data-paddle-price]');
+    const unavailable = "Checkout is unavailable. Try again or contact us.";
+    try {
+      if (true) Paddle.Environment.set('sandbox');
+      Paddle.Initialize({
+        token: "test_83a552107b7023cc6874748afc7",
+        checkout: { settings: { displayMode: 'overlay', allowedPaymentMethods: ['card'] } },
+        eventCallback(event) {
+          if (event.name === 'checkout.error') status.textContent = unavailable;
+          if (event.name === 'checkout.completed') status.textContent = "Payment completed. Check your email for your receipt.";
+        },
+      });
+      for (const button of buttons) {
+        button.disabled = false;
+        button.addEventListener('click', () => {
+          status.textContent = '';
+          try {
+            Paddle.Checkout.open({ items: [{ priceId: button.dataset.paddlePrice, quantity: 1 }] });
+          } catch {
+            status.textContent = unavailable;
+          }
+        });
+      }
+      status.textContent = '';
+    } catch {
+      status.textContent = unavailable;
+    }
+  })();
+</script>
+
+    </article>
+  </div>
+</section></main>
+</html>
