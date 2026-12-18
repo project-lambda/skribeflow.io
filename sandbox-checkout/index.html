@@ -24,19 +24,41 @@
       <div class="plan-price"><strong>$5.99</strong> <span>/ month</span></div>
       <p class="annual">Billed annually <strong>$49.99</strong> / year <span class="plan-savings">Save 30%</span></p>
       <ul><li>Unlimited dictation and personal dictionary entries</li><li>Advanced AI correction and custom writing styles</li><li>Unlimited meeting recordings and summaries</li><li>Full dictation history</li></ul>
-      <form id="checkout-login" hidden>
-  <label for="checkout-email">Account email</label>
-  <input id="checkout-email" name="email" type="email" autocomplete="email" required maxlength="254">
-  <label for="checkout-code" id="checkout-code-label" hidden>Six-digit code</label>
-  <input id="checkout-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" hidden>
-  <button class="plan-link" id="checkout-login-submit" type="submit">Email me a code</button>
-  <button type="button" id="checkout-change-email" hidden>Change email or request another code</button>
-</form>
-<div class="plan-checkout">
+      <div class="plan-checkout">
   <button class="plan-link" type="button" data-paddle-price="pri_01ma4b61ta4pt9prjct6d051z9" data-plan="monthly" disabled>Monthly · $5.99 USD</button>
   <button class="plan-link" type="button" data-paddle-price="pri_01ma4b67hfxxckv9rnkmemk623" data-plan="yearly" disabled>Yearly · $49.99 USD</button>
 </div>
 <p role="status" id="checkout-status">Loading card checkout…</p>
+<dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+  <div class="checkout-dialog-panel">
+    <button class="checkout-close" id="checkout-close" type="button" aria-label="Close sign-in">×</button>
+    <div class="checkout-lock" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+    </div>
+    <h2 id="checkout-title">Sign in to get Pro</h2>
+    <div class="checkout-plan-summary">
+      <strong>SkribeFlow Pro</strong><span id="checkout-selected-plan"></span>
+    </div>
+    <form id="checkout-login">
+      <div id="checkout-email-step">
+        <p>Enter the email you use in the app so Pro activates on your account.</p>
+        <label for="checkout-email">Email address</label>
+        <input id="checkout-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+      </div>
+      <div id="checkout-code-step" hidden>
+        <p>We sent a code to <b id="checkout-recipient" dir="auto"></b></p>
+        <label for="checkout-code">6-digit code</label>
+        <input id="checkout-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+      </div>
+      <button class="checkout-primary" id="checkout-login-submit" type="submit">Send sign-in code</button>
+      <div class="checkout-actions" id="checkout-code-actions" hidden>
+        <button type="button" id="checkout-change-email">Edit email</button>
+        <button type="button" id="checkout-resend">Resend code</button>
+      </div>
+      <p class="checkout-feedback" id="checkout-feedback" role="status"></p>
+    </form>
+  </div>
+</dialog>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
   (() => {
@@ -44,31 +66,57 @@
     const buttons = document.querySelectorAll('#pricing [data-paddle-price]');
     const unavailable = "Checkout is unavailable. Try again or contact us.";
     const sandbox = true;
+    const dialog = document.getElementById('checkout-dialog');
+    const title = document.getElementById('checkout-title');
+    const selectedPlan = document.getElementById('checkout-selected-plan');
     const form = document.getElementById('checkout-login');
+    const emailStep = document.getElementById('checkout-email-step');
+    const codeStep = document.getElementById('checkout-code-step');
+    const actions = document.getElementById('checkout-code-actions');
+    const feedback = document.getElementById('checkout-feedback');
+    const close = document.getElementById('checkout-close');
+    const recipient = document.getElementById('checkout-recipient');
     const email = document.getElementById('checkout-email');
     const code = document.getElementById('checkout-code');
-    const codeLabel = document.getElementById('checkout-code-label');
     const submit = document.getElementById('checkout-login-submit');
     const changeEmail = document.getElementById('checkout-change-email');
+    const resend = document.getElementById('checkout-resend');
     let token;
     let choice;
     let openedPlan;
     let checkpointEmail;
     let busy = false;
 
-    function resetLogin() {
-      token = undefined;
-      checkpointEmail = undefined;
-      email.readOnly = false;
-      codeLabel.hidden = code.hidden = changeEmail.hidden = true;
-      code.required = false;
+    function showStep(address) {
+      checkpointEmail = address;
+      const verifying = Boolean(address);
+      title.textContent = verifying ? "Check your email" : "Sign in to get Pro";
+      emailStep.hidden = verifying;
+      codeStep.hidden = actions.hidden = !verifying;
+      email.disabled = verifying;
+      code.disabled = !verifying;
+      code.required = verifying;
       code.value = '';
-      submit.textContent = "Email me a code";
+      recipient.textContent = address ?? '';
+      submit.textContent = verifying ? "Continue to payment" : "Send sign-in code";
     }
+
+    function showLogin() {
+      feedback.textContent = '';
+      if (!dialog.open) dialog.showModal();
+      (checkpointEmail ? code : email).focus();
+    }
+
+    code.disabled = true;
+
     changeEmail.addEventListener('click', () => {
-      resetLogin();
-      status.textContent = '';
+      showStep();
+      feedback.textContent = '';
       email.focus();
+    });
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('cancel', event => {
+      if (busy) event.preventDefault();
     });
 
     async function request(path, payload, signed = false) {
@@ -80,11 +128,13 @@
       const result = response.status === 204 ? {} : await response.json().catch(() => ({}));
       if (!response.ok) {
         if (signed && response.status === 401) {
-          resetLogin();
-          form.hidden = false;
-          email.focus();
+          token = undefined;
+          showStep();
+          showLogin();
         }
-        throw new Error(result.error || unavailable);
+        if (response.status === 429) throw new Error("Please wait a moment before requesting another code.");
+        if (path === 'account?action=verify-code' && response.status === 401) throw new Error("That code is incorrect or expired. Try again or resend it.");
+        throw new Error(unavailable);
       }
       return result;
     }
@@ -93,7 +143,7 @@
       if (result.environment !== (sandbox ? 'sandbox' : 'live') || !/^txn_[a-z0-9]+$/.test(result.transaction_id)) {
         throw new Error(unavailable);
       }
-      form.hidden = true;
+      if (dialog.open) dialog.close();
       status.textContent = '';
       openedPlan = choice;
       Paddle.Checkout.open({
@@ -104,15 +154,18 @@
     async function run(task) {
       if (busy) return;
       busy = true;
-      submit.disabled = changeEmail.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      submit.disabled = changeEmail.disabled = resend.disabled = close.disabled = true;
       for (const button of buttons) button.disabled = true;
+      (dialog.open ? feedback : status).textContent = "One moment\u2026";
       try {
         await task();
       } catch (error) {
-        status.textContent = error.message || unavailable;
+        (dialog.open ? feedback : status).textContent = error.message || unavailable;
       } finally {
         busy = false;
-        submit.disabled = changeEmail.disabled = false;
+        form.removeAttribute('aria-busy');
+        submit.disabled = changeEmail.disabled = resend.disabled = close.disabled = false;
         for (const button of buttons) button.disabled = false;
       }
     }
@@ -120,24 +173,28 @@
     form.addEventListener('submit', event => {
       event.preventDefault();
       run(async () => {
-        if (!checkpointEmail) {
+        if (token) {
+          await openCheckout();
+        } else if (!checkpointEmail) {
           const address = email.value.trim();
           await request('account?action=request-code', { email: address });
-          checkpointEmail = address;
-          email.readOnly = true;
-          codeLabel.hidden = code.hidden = changeEmail.hidden = false;
-          code.required = true;
-          submit.textContent = "Verify and continue";
-          status.textContent = "Check your inbox for the sign-in code.";
+          showStep(address);
+          feedback.textContent = '';
           code.focus();
         } else {
           const result = await request('account?action=verify-code', { email: checkpointEmail, token: code.value });
           token = result.access_token;
-          code.value = '';
           await openCheckout();
         }
       });
     });
+
+    resend.addEventListener('click', () => run(async () => {
+      await request('account?action=request-code', { email: checkpointEmail });
+      code.value = '';
+      feedback.textContent = "A new code is on its way.";
+      code.focus();
+    }));
 
     async function confirmPro(plan) {
       for (let attempt = 0; attempt < 10; attempt++) {
@@ -171,12 +228,11 @@
         button.addEventListener('click', () => {
           status.textContent = '';
           choice = button.dataset.plan;
+          selectedPlan.textContent = button.textContent.trim();
           if (token) {
             run(openCheckout);
           } else {
-            form.hidden = false;
-            status.textContent = "Use the same email as in the app.";
-            (checkpointEmail ? code : email).focus();
+            showLogin();
           }
         });
       }
