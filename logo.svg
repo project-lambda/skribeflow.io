@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#381c39"/><path stroke="#ffa3b7" stroke-width="4" stroke-linecap="round" d="M10 17h28M14 18v8m10-8v16m10-16v11"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="লিপিকার SkribeFlow">
+  <!-- Kotha app icon master. Rendered for the app by app/scripts/make-icon.swift (same geometry; the app uses an n=5 squircle). -->
+  <defs>
+    <linearGradient id="cloth" x1="230" y1="100" x2="794" y2="924" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#47203F"/><stop offset="1" stop-color="#2B1631"/></linearGradient>
+    <radialGradient id="glow" cx="512" cy="250" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A3A68" stop-opacity=".45"/><stop offset="1" stop-color="#8A3A68" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ink" x1="0" y1="352" x2="0" y2="688" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F6A5C0"/><stop offset="1" stop-color="#E0477F"/></linearGradient>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#cloth)"/>
+  <g clip-path="url(#tile)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+    <g fill="none" stroke="#F4D9C6" stroke-opacity=".13" stroke-width="7" stroke-linecap="round" stroke-dasharray="26 24">
+      <path d="M90 132 q30 10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+      <path d="M90 248 q30 10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+      <path d="M90 364 q30 10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+      <path d="M90 480 q30 10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+      <path d="M90 596 q30 10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+      <path d="M90 712 q30 10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+      <path d="M90 828 q30 10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+    </g>
+    <circle cx="512" cy="532" r="318" fill="none" stroke="#E9B04A" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" stroke-dasharray="20 22"/>
+  </g>
+  <g fill="url(#ink)">
+    <rect x="356" y="329" width="72" height="237" rx="36"/>
+    <rect x="476" y="329" width="72" height="359" rx="36"/>
+    <rect x="596" y="329" width="72" height="177" rx="36"/>
+  </g>
+  <rect x="250" y="329" width="524" height="46" rx="23" fill="#FBF3EE"/>
+</svg>
