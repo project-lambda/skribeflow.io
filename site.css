@@ -313,6 +313,7 @@ footer .policy-links > a { display: inline; text-decoration: underline; text-und
 .account-panel h2 { font: 650 20px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Bangla, sans-serif; letter-spacing: normal; }
 .account-handoff { border-color: #d9bbc8; background: #f5e9eb; }
 .account-handoff .checkout-primary { justify-self: start; margin-top: 6px; }
+.account-handoff .checkout-text { justify-self: start; }
 .account-handoff .checkout-primary:hover { color: #fff; }
 .account-label { color: #5d4a5a; font-size: 13px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
 html[lang=bn] .account-label { letter-spacing: 0; }
