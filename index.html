@@ -467,7 +467,7 @@
   })();
 
   (() => {
-    const copy = {"bengaliDigits": false, "titles": {"plan": "Choose your plan", "email": "Enter your email", "code": "Enter the code", "opening": "Opening secure payment…", "retry": "Payment did not open"}, "submit": {"plan": "Continue to payment", "email": "Email me a code", "code": "Continue to payment", "retry": "Try again"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Checkout is unavailable. Try again or contact us.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active on {email}. Open SkribeFlow and sign in with this email.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}."};
+    const copy = {"bengaliDigits": false, "titles": {"plan": "Choose your plan", "email": "Enter your email", "code": "Enter the code", "opening": "Opening secure payment…", "retry": "Payment did not open"}, "submit": {"plan": "Continue to payment", "email": "Email me a code", "code": "Continue to payment", "retry": "Try again"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "refused": {"temporary_email": "Temporary and forwarding email addresses cannot be used. Enter your own email.", "unreachable_email": "This email address cannot receive mail. Check the spelling."}, "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Checkout is unavailable. Try again or contact us.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active on {email}. Open SkribeFlow and sign in with this email.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}."};
     const sandbox = false;
     const api = 'https://skribeflow-api.vercel.app/api/';
     const resendWait = 60;
@@ -607,7 +607,7 @@
       if (response.ok) return result;
       if (signed && response.status === 401) throw fail(copy.expired, { signIn: true });
       if (response.status === 429) throw fail(copy.wait);
-      if (path === 'account?action=request-code' && response.status === 400) throw fail(copy.badEmail);
+      if (path === 'account?action=request-code' && response.status === 400) throw fail(copy.refused[result.code] || copy.badEmail);
       if (path === 'account?action=verify-code' && [400, 401].includes(response.status)) {
         throw fail(copy.invalidCode, { wrongCode: true });
       }
