@@ -309,6 +309,8 @@ footer .policy-links > a { display: inline; text-decoration: underline; text-und
 .is-connecting header nav, .is-connecting > nav, .is-connecting > details, .is-connecting footer { display: none; }
 .is-connecting header { display: flex; justify-content: center; align-items: center; height: 68px; }
 .account-signin { max-width: 100%; }
+.account-panel.account-return { border-color: #d9bbc8; background: #f5e9eb; }
+.account-return .checkout-primary { justify-self: start; }
 .account-connect { justify-items: center; text-align: center; }
 .account-connect img { border-radius: 15px; }
 .checkout-dialog .account-connect p { font-size: 15px; }

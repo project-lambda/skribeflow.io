@@ -64,6 +64,11 @@
   <div class="account-dashboard" id="account-dashboard" hidden>
     <h1>Your account</h1>
     <p class="account-who">Signed in as <b id="account-email" dir="auto"></b>. <button class="checkout-text" type="button" id="account-sign-out">Sign out</button></p>
+    <div class="account-panel account-return" id="account-return" hidden>
+      <h2>Is SkribeFlow still waiting?</h2>
+      <p>If the app is not signed in yet, open it from here.</p>
+      <button class="checkout-primary" type="button" id="account-return-open">Open SkribeFlow</button>
+    </div>
     <div class="account-panel" id="account-download-panel">
       <h2>Get the Mac app</h2>
       <p id="account-download-help">For Apple silicon Macs with macOS 26 or later. Open the file, drag the app to Applications and open it. It connects to this account in one click.</p>
@@ -385,7 +390,7 @@
     // While the app waits, the page shows one card with one thing to do: no menu, no plan.
     function showOnly(panel) {
       for (const each of [signin, connect, dashboard]) each.hidden = each !== panel;
-      document.body.classList.toggle('is-connecting', Boolean(handoff));
+      document.body.classList.toggle('is-connecting', Boolean(handoff) && panel !== dashboard);
     }
     function setConnect(state, message) {
       showOnly(connect);
@@ -416,7 +421,9 @@
       try {
         const result = await request('app-signin?action=create', { challenge: handoff.challenge }, true);
         track('app_signin_handoff', { app: handoff.app });
-        save(handoffKey, null);
+        // Kept: the browser's question may be missed, and a reload must still lead to the app.
+        handoff.sent = true;
+        save(handoffKey, handoff);
         setConnect('open');
         location.href = 'kotha://signin?code=' + encodeURIComponent(result.code) + '&state=' + encodeURIComponent(handoff.state);
       } catch (error) {
@@ -433,20 +440,26 @@
 
     openApp.addEventListener('click', handToApp);
     otherAccount.addEventListener('click', () => leave());
-    el('account-view').addEventListener('click', () => {
-      handoff = null;
-      showDashboard();
-    });
+    el('account-view').addEventListener('click', () => showAccount());
+    el('account-return-open').addEventListener('click', handToApp);
 
     // confirmed: the person has just signed in here for the app, so nothing is left to ask.
     async function showDashboard(confirmed) {
       if (handoff) {
         codeUsed = Boolean(confirmed);
         if (confirmed) await handToApp();
+        else if (handoff.sent) setConnect('open');
         else askForApp();
         return;
       }
+      await showAccount();
+    }
+    // The page cannot tell whether the app opened, so while its request lasts the way back
+    // stays on top, in place of the download.
+    async function showAccount() {
       showOnly(dashboard);
+      el('account-return').hidden = !handoff;
+      el('account-download-panel').hidden = Boolean(handoff);
       el('account-email').textContent = session.email;
       el('account-loading').hidden = false;
       el('account-plan-body').hidden = true;
