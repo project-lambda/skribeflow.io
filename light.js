@@ -279,8 +279,8 @@
         '<g transform="translate(0 -12)">' + screenWave + '</g>' + satellite(-77, 30, check)));
       if (topic === 2) return other ? '<div class="lingua"><strong>100+</strong>' + C.languages + '</div>' :
         '<div class="sample-text" lang="bn">আজকের <b>design review</b> শেষ।</div>';
-      if (topic === 4) return svg(laptop + phone +
-        (other ? '<g transform="translate(-89 10) rotate(-7) scale(1.45 1.12)"><use href="#mobile"/></g>' : '') +
+      if (topic === 4) return svg(laptop +
+        (other ? phone + '<g transform="translate(-89 10) rotate(-7) scale(1.45 1.12)"><use href="#mobile"/></g>' : '') +
         '<g transform="translate(0 -9)">' + screenWave + '</g>');
       return '';
     }

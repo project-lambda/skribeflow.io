@@ -33,7 +33,7 @@
       <div id="checkout-email-step">
         <label for="checkout-email">Email address</label>
         <input id="checkout-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" aria-describedby="checkout-email-help">
-        <p class="checkout-help" id="checkout-email-help">Use the email for your SkribeFlow account. No password needed. Your first account starts with a 14-day Pro demo.</p>
+        <p class="checkout-help" id="checkout-email-help">Use the email for your SkribeFlow account. No password needed. Your first account starts with a Pro demo.</p>
       </div>
       <div id="checkout-code-step" hidden>
         <p class="checkout-sent">We sent a 6-digit code to <b id="checkout-recipient" dir="auto"></b>. <button class="checkout-text" type="button" id="checkout-change-email">Change email</button></p>
@@ -91,6 +91,14 @@
       <p id="account-usage-detail"></p>
       <div class="account-meter" id="account-usage-meter" hidden><span></span></div>
     </div>
+    <form class="account-panel account-promo" id="account-promo">
+      <label class="account-label" for="account-promo-code">Promo code</label>
+      <div>
+        <input id="account-promo-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32">
+        <button class="checkout-primary" type="submit"><span class="checkout-spinner" aria-hidden="true"></span><span>Apply</span></button>
+      </div>
+      <p class="account-note" id="account-promo-note" role="status"></p>
+    </form>
     <p class="account-note">Only word counts are synced to your account. Your audio and text stay on your devices.</p>
   </div>
 </section>
@@ -170,7 +178,7 @@
   })();
 
   (() => {
-    const copy = {"bengaliDigits": false, "titles": {"email": "Sign in to your account", "code": "Enter the code"}, "submit": {"email": "Email me a code", "code": "Sign in"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "refused": {"temporary_email": "Temporary and forwarding email addresses cannot be used. Enter your own email.", "unreachable_email": "This email address cannot receive mail. Check the spelling."}, "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Something went wrong on our side. Try again in a moment.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}.", "locale": "en-GB", "plans": {"pro": "Pro", "trial": "Pro demo", "free": "Free"}, "billing": {"monthly": "Monthly", "yearly": "Yearly"}, "proUntil": "Your current period runs until {date}.", "daysLeft": "{n} days left", "dayLeft": "{n} day left", "trialUntil": "All Pro features until {date}. After that your account continues on the Free plan.", "trialEnded": "Your 14-day Pro demo ended on {date}.", "trialUsed": "This mailbox has already had its 14-day Pro demo.", "freeDetail": "2,000 dictation words per week on Mac and iPhone.", "sandboxPro": "Sandbox Pro is active on this account for testing.", "words": "{n} words dictated", "wordsOfLimit": "of {limit} words on the Free plan. The count restarts every Monday.", "wordsUnlimited": "Your plan has no weekly limit.", "appTitles": {"email": "Sign in to SkribeFlow", "code": "Enter the code"}, "steps": {"email": "Step 1 of 3: your email", "code": "Step 2 of 3: the code", "open": "Step 3 of 3: back to the app"}, "connect": {"ask": {"title": {"mac": "Use this account on your Mac?", "ios": "Use this account on your iPhone?"}, "help": "You are already signed in here, so no code is needed.", "button": "Continue to SkribeFlow"}, "working": {"title": "Signing you in…", "help": "This takes a moment.", "button": "Open SkribeFlow"}, "open": {"title": "Now open SkribeFlow", "help": "If your browser asks to open SkribeFlow, choose Open or Allow. Don’t see the question? Use this button.", "button": "Open SkribeFlow"}, "failed": {"title": "Could not connect the app", "help": "", "button": "Try again"}}, "downloadStarted": "Your download has started. Open the file, drag the app to Applications and open it. It connects to this account in one click, with no second code. If the download has not started, use the button."};
+    const copy = {"promo": {"unknown": "That promo code is not valid.", "expired": "That promo code has expired.", "used_up": "That promo code has been used up.", "already_used": "You have already used that promo code.", "wrong_plan": "That promo code is for the other billing period.", "subscribed": "You already have a Pro subscription.", "too_many": "Too many tries. Wait an hour and try again.", "free_days": "That code adds free Pro days. Enter it on your account page."}, "bengaliDigits": false, "titles": {"email": "Sign in to your account", "code": "Enter the code"}, "submit": {"email": "Email me a code", "code": "Sign in"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "refused": {"temporary_email": "Temporary and forwarding email addresses cannot be used. Enter your own email.", "unreachable_email": "This email address cannot receive mail. Check the spelling."}, "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Something went wrong on our side. Try again in a moment.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}.", "locale": "en-GB", "plans": {"pro": "Pro", "trial": "Pro demo", "free": "Free"}, "billing": {"monthly": "Monthly", "yearly": "Yearly"}, "proUntil": "Your current period runs until {date}.", "daysLeft": "{n} days left", "dayLeft": "{n} day left", "trialUntil": "All Pro features until {date}. After that your account continues on the Free plan.", "trialEnded": "Your Pro demo ended on {date}.", "trialUsed": "This mailbox has already had its Pro demo.", "freeDetail": "{limit} dictation words per week on Mac.", "sandboxPro": "Sandbox Pro is active on this account for testing.", "promoDays": "{n} days of Pro added.", "promoDiscount": "{n}% off. Enter this code at checkout.", "words": "{n} words dictated", "wordsOfLimit": "of {limit} words on the Free plan. The count restarts every Monday.", "wordsUnlimited": "Your plan has no weekly limit.", "appTitles": {"email": "Sign in to SkribeFlow", "code": "Enter the code"}, "steps": {"email": "Step 1 of 3: your email", "code": "Step 2 of 3: the code", "open": "Step 3 of 3: back to the app"}, "connect": {"ask": {"title": {"mac": "Use this account on your Mac?", "ios": "Use this account on your iPhone?"}, "help": "You are already signed in here, so no code is needed.", "button": "Continue to SkribeFlow"}, "working": {"title": "Signing you in…", "help": "This takes a moment.", "button": "Open SkribeFlow"}, "open": {"title": "Now open SkribeFlow", "help": "If your browser asks to open SkribeFlow, choose Open or Allow. Don’t see the question? Use this button.", "button": "Open SkribeFlow"}, "failed": {"title": "Could not connect the app", "help": "", "button": "Try again"}}, "downloadStarted": "Your download has started. Open the file, drag the app to Applications and open it. It connects to this account in one click, with no second code. If the download has not started, use the button."};
     const api = 'https://skribeflow-api.vercel.app/api/';
     const handoffKey = 'app-signin';
     const resendWait = 60;
@@ -326,6 +334,7 @@
       const result = response.status === 204 ? {} : await response.json().catch(() => ({}));
       if (response.ok) return result;
       if (signed && response.status === 401) throw fail(copy.expired, { signIn: true });
+      if (path === 'account?action=promo' && result.code) throw fail(copy.promo[result.code.slice(6)] || copy.promo.unknown);
       if (response.status === 429) throw fail(copy.wait);
       if (path === 'account?action=request-code' && response.status === 400) throw fail(copy.refused[result.code] || copy.badEmail);
       if (path === 'account?action=verify-code' && [400, 401].includes(response.status)) {
@@ -360,10 +369,10 @@
         badge.textContent = fill(state.trial_days_left === 1 ? copy.dayLeft : copy.daysLeft, { n: number(state.trial_days_left) });
         badge.hidden = false;
         detail.textContent = fill(copy.trialUntil, { date: day(state.trial_ends_at) });
-        meter(el('account-meter'), state.trial_days_left / 14);
+        meter(el('account-meter'), state.trial_days_left / (state.trial_length || 14));
       } else {
         name.textContent = copy.plans.free;
-        detail.textContent = copy.freeDetail;
+        detail.textContent = fill(copy.freeDetail, { limit: number(state.weekly_limit) });
         if (state.trial_ends_at) {
           note.textContent = state.trial_used_by === 'email' ? copy.trialUsed : fill(copy.trialEnded, { date: day(state.trial_ends_at) });
           note.hidden = false;
@@ -563,6 +572,31 @@
       void accountSession.signOut();
       showSignIn();
     }
+    const promoForm = el('account-promo');
+    const promoCode = el('account-promo-code');
+    promoForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = promoForm.querySelector('button');
+      const answer = el('account-promo-note');
+      if (button.disabled || !promoCode.value.trim()) return;
+      button.disabled = true;
+      button.classList.add('is-busy');
+      answer.textContent = '';
+      try {
+        const result = await request('account?action=promo', { code: promoCode.value.trim() }, true);
+        answer.textContent = fill(result.kind === 'days' ? copy.promoDays : copy.promoDiscount, { n: number(result.value) });
+        if (result.kind === 'days') {
+          promoCode.value = '';
+          showStatus(await request('account?action=status', {}, true));
+        }
+      } catch (error) {
+        if (error.signIn) showSignIn(session.email, error.message);
+        else answer.textContent = error.message || copy.unavailable;
+      } finally {
+        button.disabled = false;
+        button.classList.remove('is-busy');
+      }
+    });
     el('account-sign-out').addEventListener('click', leave);
 
     session = accountSession.load();
