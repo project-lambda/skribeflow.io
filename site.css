@@ -304,17 +304,24 @@ footer .policy-links > a { display: inline; text-decoration: underline; text-und
 .account h1, html[lang=bn] .account h1 { margin: 0; font-size: clamp(28px, 6vw, 40px); line-height: 1.25; }
 .account-signin { position: static; margin: 0 auto; box-shadow: 0 12px 40px #31193114; }
 .account-signin h1, html[lang=bn] .account-signin h1 { font-size: clamp(25px, 6.4vw, 30px); }
-.account .account-app { padding: 10px 12px; border-radius: 12px; background: #f8eff2; }
+.checkout-dialog .account-step { color: #5d4a5a; font-size: 13px; font-weight: 650; }
+/* The app opened the page and is waiting: only the card, no menu or footer to wander into. */
+.is-connecting header nav, .is-connecting > nav, .is-connecting > details, .is-connecting footer { display: none; }
+.is-connecting header { display: flex; justify-content: center; align-items: center; height: 68px; }
+.account-signin { max-width: 100%; }
+.account-connect { justify-items: center; text-align: center; }
+.account-connect img { border-radius: 15px; }
+.checkout-dialog .account-connect p { font-size: 15px; }
+.checkout-dialog .account-connect .account-step { font-size: 13px; }
+.checkout-dialog .account-connect .account-connect-who { max-width: 100%; padding: 8px 16px; border-radius: 12px; background: #f8eff2; }
+.account-connect .checkout-primary { width: 100%; }
+.account-connect #account-other, .account-connect #account-view { min-height: 44px; }
 .account-dashboard { display: grid; gap: 16px; }
 .account-dashboard[hidden], .account-signin[hidden], .account [hidden] { display: none; }
 .account b { color: inherit; }
 .account-who { overflow-wrap: anywhere; }
 .account-panel { display: grid; gap: 8px; padding: clamp(18px, 4vw, 24px); border: 1px solid var(--line); border-radius: 20px; background: #fffdfb; }
 .account-panel h2 { font: 650 20px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Bangla, sans-serif; letter-spacing: normal; }
-.account-handoff { border-color: #d9bbc8; background: #f5e9eb; }
-.account-handoff .checkout-primary { justify-self: start; margin-top: 6px; }
-.account-handoff .checkout-text { justify-self: start; }
-.account-handoff .checkout-primary:hover { color: #fff; }
 .account-label { color: #5d4a5a; font-size: 13px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
 html[lang=bn] .account-label { letter-spacing: 0; }
 .account-plan-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }

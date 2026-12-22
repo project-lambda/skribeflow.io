@@ -28,7 +28,7 @@
 <main><section class="account" aria-labelledby="account-title">
   <div class="checkout-dialog account-signin" id="account-signin">
     <form class="checkout-dialog-panel" id="checkout-login" novalidate>
-      <p class="account-app" id="account-app" hidden>You are signing in to the SkribeFlow app. You return to the app after this step.</p>
+      <p class="account-step" id="account-step" hidden></p>
       <h1 id="account-title">Sign in to your account</h1>
       <div id="checkout-email-step">
         <label for="checkout-email">Email address</label>
@@ -49,15 +49,21 @@
       <button class="checkout-text checkout-resend" type="button" id="checkout-resend" hidden>Resend code</button>
     </form>
   </div>
+  <div class="checkout-dialog account-signin" id="account-connect" hidden>
+    <div class="checkout-dialog-panel account-connect">
+      <img src="../app-icon.png" alt="" width="64" height="64">
+      <p class="account-step" id="account-connect-step" hidden></p>
+      <h1 id="account-connect-title"></h1>
+      <p id="account-connect-help" role="status"></p>
+      <p class="account-connect-who" id="account-connect-who"><b id="account-connect-email" dir="auto"></b></p>
+      <button class="checkout-primary" type="button" id="account-open-app"><span class="checkout-spinner" aria-hidden="true"></span><span id="account-open-app-label"></span></button>
+      <button class="checkout-text" type="button" id="account-other">Use another account</button>
+      <p class="checkout-help" id="account-connect-done" hidden>Already back in the app? You can close this page. <button class="checkout-text" type="button" id="account-view">View your account</button></p>
+    </div>
+  </div>
   <div class="account-dashboard" id="account-dashboard" hidden>
     <h1>Your account</h1>
     <p class="account-who">Signed in as <b id="account-email" dir="auto"></b>. <button class="checkout-text" type="button" id="account-sign-out">Sign out</button></p>
-    <div class="account-panel account-handoff" id="account-handoff" hidden>
-      <h2 id="account-handoff-title">Connecting the app…</h2>
-      <p id="account-handoff-help">One moment while your sign-in is prepared.</p>
-      <button class="checkout-primary" type="button" id="account-open-app" hidden><span class="checkout-spinner" aria-hidden="true"></span><span id="account-open-app-label" dir="auto">Open the app</span></button>
-      <button class="checkout-text" type="button" id="account-other" hidden>Use another account</button>
-    </div>
     <div class="account-panel" id="account-download-panel">
       <h2>Get the Mac app</h2>
       <p id="account-download-help">For Apple silicon Macs with macOS 26 or later. Open the file, drag the app to Applications and open it. It connects to this account in one click.</p>
@@ -159,7 +165,7 @@
   })();
 
   (() => {
-    const copy = {"bengaliDigits": false, "titles": {"email": "Sign in to your account", "code": "Enter the code"}, "submit": {"email": "Email me a code", "code": "Sign in"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "refused": {"temporary_email": "Temporary and forwarding email addresses cannot be used. Enter your own email.", "unreachable_email": "This email address cannot receive mail. Check the spelling."}, "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Checkout is unavailable. Try again or contact us.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}.", "locale": "en-GB", "plans": {"pro": "Pro", "trial": "Pro demo", "free": "Free"}, "billing": {"monthly": "Monthly", "yearly": "Yearly"}, "proUntil": "Your current period runs until {date}.", "daysLeft": "{n} days left", "dayLeft": "{n} day left", "trialUntil": "All Pro features until {date}. After that your account continues on the Free plan.", "trialEnded": "Your 14-day Pro demo ended on {date}.", "trialUsed": "This mailbox has already had its 14-day Pro demo.", "freeDetail": "2,000 dictation words per week on Mac and iPhone.", "sandboxPro": "Sandbox Pro is active on this account for testing.", "words": "{n} words dictated", "wordsOfLimit": "of {limit} words on the Free plan. The count restarts every Monday.", "wordsUnlimited": "Your plan has no weekly limit.", "handoffReady": "Return to the app", "handoffReadyHelp": "Your browser may ask to open SkribeFlow. Allow it, and you are signed in. Nothing happened? Use the button.", "handoffFailed": "Could not connect the app", "handoffAsk": "Connect the app", "handoffAskHelp": "You are already signed in here, so no code is needed.", "continueAs": "Continue as {email}", "openApp": "Open the app", "tryAgain": "Try again", "downloadStarted": "Your download has started. Open the file, drag the app to Applications and open it. It connects to this account in one click, with no second code. If the download has not started, use the button."};
+    const copy = {"bengaliDigits": false, "titles": {"email": "Sign in to your account", "code": "Enter the code"}, "submit": {"email": "Email me a code", "code": "Sign in"}, "resend": "Resend code", "resendIn": "Resend code in {s}s", "resent": "A new code is on its way.", "badEmail": "Enter a valid email address.", "refused": {"temporary_email": "Temporary and forwarding email addresses cannot be used. Enter your own email.", "unreachable_email": "This email address cannot receive mail. Check the spelling."}, "shortCode": "Enter all 6 digits of the code.", "invalidCode": "That code is incorrect or expired. Try again or resend it.", "wait": "Please wait a moment before requesting another code.", "expired": "Your sign-in expired. Verify your email again to continue.", "offline": "Could not connect. Check your internet and try again.", "unavailable": "Something went wrong on our side. Try again in a moment.", "opening": "Opening secure payment…", "completed": "Payment received. Checking Pro activation…", "proActive": "Pro is active.", "proPending": "Payment received. Pro can take a few minutes to appear. Open SkribeFlow and sign in with {email}.", "locale": "en-GB", "plans": {"pro": "Pro", "trial": "Pro demo", "free": "Free"}, "billing": {"monthly": "Monthly", "yearly": "Yearly"}, "proUntil": "Your current period runs until {date}.", "daysLeft": "{n} days left", "dayLeft": "{n} day left", "trialUntil": "All Pro features until {date}. After that your account continues on the Free plan.", "trialEnded": "Your 14-day Pro demo ended on {date}.", "trialUsed": "This mailbox has already had its 14-day Pro demo.", "freeDetail": "2,000 dictation words per week on Mac and iPhone.", "sandboxPro": "Sandbox Pro is active on this account for testing.", "words": "{n} words dictated", "wordsOfLimit": "of {limit} words on the Free plan. The count restarts every Monday.", "wordsUnlimited": "Your plan has no weekly limit.", "appTitles": {"email": "Sign in to SkribeFlow", "code": "Enter the code"}, "steps": {"email": "Step 1 of 3: your email", "code": "Step 2 of 3: the code", "open": "Step 3 of 3: back to the app"}, "connect": {"ask": {"title": {"mac": "Use this account on your Mac?", "ios": "Use this account on your iPhone?"}, "help": "You are already signed in here, so no code is needed.", "button": "Continue to SkribeFlow"}, "working": {"title": "Signing you in…", "help": "This takes a moment.", "button": "Open SkribeFlow"}, "open": {"title": "Now open SkribeFlow", "help": "If your browser asks to open SkribeFlow, choose Open or Allow. Don’t see the question? Use this button.", "button": "Open SkribeFlow"}, "failed": {"title": "Could not connect the app", "help": "", "button": "Try again"}}, "downloadStarted": "Your download has started. Open the file, drag the app to Applications and open it. It connects to this account in one click, with no second code. If the download has not started, use the button."};
     const api = 'https://skribeflow-api.vercel.app/api/';
     const handoffKey = 'app-signin';
     const resendWait = 60;
@@ -182,12 +188,13 @@
     const changeEmail = el('checkout-change-email');
     const resend = el('checkout-resend');
     const feedback = el('checkout-feedback');
-    const handoffPanel = el('account-handoff');
+    const connect = el('account-connect');
     const openApp = el('account-open-app');
     const openAppLabel = el('account-open-app-label');
     const otherAccount = el('account-other');
     let session;
     let handoff;
+    let codeUsed = false;   // signed in just now with a code, so opening the app is step 3 of 3
     let step;
     let pendingEmail;
     let sentTo;
@@ -255,7 +262,9 @@
     function setStep(next) {
       step = next;
       for (const name in panels) panels[name].hidden = name !== next;
-      title.textContent = copy.titles[next];
+      title.textContent = (handoff ? copy.appTitles : copy.titles)[next];
+      el('account-step').hidden = !handoff;
+      el('account-step').textContent = copy.steps[next];
       email.disabled = next !== 'email';
       code.disabled = next !== 'code';
       resend.hidden = next !== 'code';
@@ -373,69 +382,76 @@
       track('account_viewed', { plan });
     }
 
-    // Already signed in here: one click, no email code. The click is also what lets the browser
-    // open the app, and it shows which account the app is about to get.
+    // While the app waits, the page shows one card with one thing to do: no menu, no plan.
+    function showOnly(panel) {
+      for (const each of [signin, connect, dashboard]) each.hidden = each !== panel;
+      document.body.classList.toggle('is-connecting', Boolean(handoff));
+    }
+    function setConnect(state, message) {
+      showOnly(connect);
+      connect.dataset.state = state;
+      const text = copy.connect[state];
+      el('account-connect-step').hidden = !codeUsed;
+      el('account-connect-step').textContent = copy.steps.open;
+      el('account-connect-title').textContent = text.title[handoff.app] || text.title;
+      el('account-connect-help').textContent = message || text.help;
+      el('account-connect-email').textContent = session.email;
+      el('account-connect-who').hidden = state !== 'ask';
+      openAppLabel.textContent = text.button;
+      otherAccount.hidden = state !== 'ask';
+      el('account-connect-done').hidden = state !== 'open';
+    }
+    // The click lets the browser open the app, and the card shows which account the app gets.
     function askForApp() {
-      handoffPanel.hidden = false;
-      el('account-handoff-title').textContent = copy.handoffAsk;
-      el('account-handoff-help').textContent = copy.handoffAskHelp;
-      openAppLabel.textContent = fill(copy.continueAs, { email: session.email });
-      openApp.hidden = otherAccount.hidden = false;
+      setConnect('ask');
       openApp.focus();
     }
     // A one-time code from /app-signin gives the app a session of its own. The request stays, so
     // the button can make a new code if the browser's question was missed or took too long.
     async function handToApp() {
-      handoffPanel.hidden = false;
-      const result = await request('app-signin?action=create', { challenge: handoff.challenge }, true);
-      track('app_signin_handoff', { app: handoff.app });
-      openApp.dataset.sent = '1';
-      save(handoffKey, null);
-      el('account-handoff-title').textContent = copy.handoffReady;
-      el('account-handoff-help').textContent = copy.handoffReadyHelp;
-      openAppLabel.textContent = copy.openApp;
-      openApp.hidden = false;
-      otherAccount.hidden = true;
-      location.href = 'kotha://signin?code=' + encodeURIComponent(result.code) + '&state=' + encodeURIComponent(handoff.state);
-    }
-    function handoffProblem(error) {
-      el('account-handoff-title').textContent = copy.handoffFailed;
-      el('account-handoff-help').textContent = error.message || copy.unavailable;
-      openAppLabel.textContent = copy.tryAgain;
-      openApp.hidden = false;
+      if (openApp.disabled) return;
+      if (connect.hidden) setConnect('working');
+      openApp.disabled = true;
+      openApp.classList.add('is-busy');
+      try {
+        const result = await request('app-signin?action=create', { challenge: handoff.challenge }, true);
+        track('app_signin_handoff', { app: handoff.app });
+        save(handoffKey, null);
+        setConnect('open');
+        location.href = 'kotha://signin?code=' + encodeURIComponent(result.code) + '&state=' + encodeURIComponent(handoff.state);
+      } catch (error) {
+        if (error.signIn) showSignIn(session.email, error.message);
+        else setConnect('failed', error.message);
+      } finally {
+        openApp.disabled = false;
+        openApp.classList.remove('is-busy');
+        if (!connect.hidden) openApp.focus();
+      }
     }
 
     el('account-download').addEventListener('click', () => track('download_started', { surface: 'account' }));
 
-    openApp.addEventListener('click', async () => {
-      if (openApp.disabled) return;
-      openApp.disabled = true;
-      openApp.classList.add('is-busy');
-      try {
-        await handToApp();
-      } catch (error) {
-        if (error.signIn) showSignIn(session.email, error.message);
-        else handoffProblem(error);
-      } finally {
-        openApp.disabled = false;
-        openApp.classList.remove('is-busy');
-      }
-    });
+    openApp.addEventListener('click', handToApp);
     otherAccount.addEventListener('click', () => leave());
+    el('account-view').addEventListener('click', () => {
+      handoff = null;
+      showDashboard();
+    });
 
     // confirmed: the person has just signed in here for the app, so nothing is left to ask.
     async function showDashboard(confirmed) {
-      signin.hidden = true;
-      dashboard.hidden = false;
-      // A sign-in that came from the app means the app is already installed.
-      el('account-download-panel').hidden = Boolean(handoff);
+      if (handoff) {
+        codeUsed = Boolean(confirmed);
+        if (confirmed) await handToApp();
+        else askForApp();
+        return;
+      }
+      showOnly(dashboard);
       el('account-email').textContent = session.email;
       el('account-loading').hidden = false;
       el('account-plan-body').hidden = true;
       el('account-usage').hidden = true;
       try {
-        if (handoff && confirmed) await handToApp();
-        else if (handoff) askForApp();
         showStatus(await request('account?action=status', {}, true));
       } catch (error) {
         if (error.signIn) {
@@ -446,14 +462,11 @@
         el('account-plan-body').hidden = false;
         el('account-plan-name').textContent = '';
         el('account-plan-detail').textContent = error.message || copy.unavailable;
-        if (handoff && confirmed && !openApp.dataset.sent) handoffProblem(error);
       }
     }
     function showSignIn(address, message) {
       session = accountSession.forget();
-      dashboard.hidden = true;
-      signin.hidden = false;
-      el('account-app').hidden = !handoff;
+      showOnly(signin);
       setStep('email');
       email.value = address || '';
       feedback.textContent = message || '';
@@ -535,7 +548,6 @@
     });
     function leave() {
       void accountSession.signOut();
-      handoffPanel.hidden = true;
       showSignIn();
     }
     el('account-sign-out').addEventListener('click', leave);
